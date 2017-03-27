@@ -11,7 +11,7 @@ libssl-dev liblz4-dev gdb git
 
 #### 2.Clone the project and submodules
 ```
-git clone https://github.com/facebook/mysql-5.6.git
+git clone https://github.com/Terark/mysql-5.6.git
 cd mysql-5.6
 git submodule init
 git submodule update
