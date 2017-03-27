@@ -39,9 +39,9 @@ Working on English version...
 
 #### 2.1.硬件配置
 
-- Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz
-- Kingston 16G @ 2133 MHz x4 (64G Total)
-- SanDisk SD8SBAT256G1122 (256G SSD)
+- Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz
+- Kingston 16G @ 1866 MHz x4 (64G Total)
+- INTEL SSDSC2BP48 0420 (256G SSD)
 - CentOS 7
 
 ### 3.写性能
