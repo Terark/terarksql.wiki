@@ -1,11 +1,28 @@
+[中文版](#中文版)
+
+## English
 ### Table of Contents
-Working on English version...
+- 1.Introduction
+- 2.Test Method
+  - 2.1.Environment
+- 3.Writing Performance
+- 4.Compression
+- 5.Reading Performance
+  - 5.1.Data Much Smaller than Memory (Memory 64GB)
+  - 5.2.Data Smaller than Memory (Memory 8GB)
+  - 5.3.Data Larger than Memory (Memory 4GB)
+  - 5.4.Data Much Larger than Memory (Memory 2GB)
+
+### 1.Introduction
+on going
+
 
 <br/>
 <br/>
 <br/>
 
 
+## 中文版
 ### 目录
 - 1.前言
 - 2.测试方式
