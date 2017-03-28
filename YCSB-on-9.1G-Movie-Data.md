@@ -19,7 +19,7 @@ Working on English version...
   - 5.4.数据远大于内存（内存 2GB）
 
 ### 1.前言
-[MyRocks](https://github.com/facebook/mysql-5.6)是使用了 [RocksDB](https://github.com/facebook/rocksdb) 作为存储引擎的 MySQL. [MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb) 是使用我们替换了 SST (Static Sorted Table) 后的 RocksDB 作为存储引擎的 MySQL。
+[MyRocks](https://github.com/facebook/mysql-5.6)是使用了 [RocksDB](https://github.com/facebook/rocksdb) 作为存储引擎的 MySQL， [MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb) 是使用我们替换了 SST (Static Sorted Table) 后的 RocksDB 作为存储引擎的 MySQL。
 
 ### 2.测试方式
 - 测试工具
