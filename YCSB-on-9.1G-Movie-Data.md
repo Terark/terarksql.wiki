@@ -51,7 +51,7 @@ Working on English version...
 ![insert_latency](img/insert_latency.png)
 ### 4.压缩率
 原数据集约为9.1GB,一共约800万条数据,平均每条数据大约1KB.
-- 压缩后的大小如下:
+- 磁盘空间占用如下:
 ![storage_size](img/storage_size.png)
 
 ### 5.读性能
