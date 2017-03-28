@@ -47,7 +47,8 @@ Working on English version...
 ### 3.写性能
 - 以下为**写入速度**：
 ![insert_ops](img/insert_ops.png)
-
+- 写95/99分位延迟
+![insert_latency](img/insert_latency.png)
 ### 4.压缩率
 原数据集约为9.1GB,一共约800万条数据,平均每条数据大约1KB.
 - 压缩后的大小如下:
