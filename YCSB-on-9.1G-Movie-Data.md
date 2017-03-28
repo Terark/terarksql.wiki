@@ -19,7 +19,7 @@ Working on English version...
   - 5.4.数据远大于内存（内存 2GB）
 
 ### 1.前言
-[MyRocks](https://github.com/facebook/mysql-5.6)是使用了 [RocksDB](https://github.com/facebook/rocksdb) 作为存储引擎的 MySQL， [MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb) 是使用我们替换了 SST (Static Sorted Table) 后的 RocksDB 作为存储引擎的 MySQL。
+[MyRocks](https://github.com/facebook/mysql-5.6) 是使用了 [RocksDB](https://github.com/facebook/rocksdb) 作为存储引擎的 MySQL， [MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb) 是使用我们替换了 SST (Static Sorted Table) 后的 RocksDB 作为存储引擎的 MySQL。
 
 ### 2.测试方式
 - 测试工具
@@ -46,7 +46,7 @@ Working on English version...
 ### 3.写性能
 - 以下为**写入速度**：
 ![insert_ops](img/insert_ops.png)
-- 写95/99分位延迟
+- 写**95/99分位**延迟：
 ![insert_latency](img/insert_latency.png)
 ### 4.压缩率
 原数据集约为9.1GB，一共约800万条数据,平均每条数据大约1KB。
@@ -90,7 +90,7 @@ Working on English version...
 - 测试 InnoDB 时限制系统内存为 4.6G，除去系统占用， MySQL 所能使用的内存约为 4G
 - RocksDB 的 `block_cache_size` 设置为 1G
 - TerarkDB 需要的内存只有 3.02G，小于 4G，不影响性能
-- 读95/99分位延迟数据为均匀分布测试结果
+- 读95/99分位延迟数据为**均匀**分布测试结果
 ![read_qps_4g](img/read_qps_4g.png)
 ![read_latency_4g](img/read_latency_4g.png)
 
