@@ -9,7 +9,7 @@ Working on English version...
 ### 目录
 - 1.前言
 - 2.测试方式
-  - 2.1 硬件配置
+  - 2.1 测试平台
 - 3.写性能
 - 4.压缩率
 - 5.读性能
@@ -25,7 +25,7 @@ Working on English version...
 - 测试工具
   - YCSB([https://github.com/Terark/YCSB-mongo](https://github.com/Terark/YCSB-mongo))
 - 测试数据
-  - 由于YCSB的数据都是纯随机字符串生成的，离用户的真实场景相差较大，我们采用了 [Amazon movie data (~8 million reviews)](https://snap.stanford.edu/data/web-Movies.html) 数据进行测试
+  - 由于 YCSB 的数据都是纯随机字符串生成的，离用户的真实场景相差较大，我们修改了 YCSB，使其使用 [Amazon movie data (~8 million reviews)](https://snap.stanford.edu/data/web-Movies.html) 数据进行测试
 - 测试数据集尺寸
   - 约为9.1GB
   - 约800万条数据
@@ -37,11 +37,12 @@ Working on English version...
 - 读性能测试均是**均匀分布**与**齐普夫(Zipf)分布**测试
 - 这里记录了读测试95/99分位延迟数据
 
-#### 2.1.硬件配置
+#### 2.1.测试平台
 
-- CPU: Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz x2 (共16核32线程)
-- 内存: DDR4 16G @ 1866 MHz x4 (64G Total)
+- CPU: Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz x2 （共16核32线程）
+- 内存: DDR4 16G @ 1866 MHz x4 （共64G）
 - SSD: INTEL 730 IOPS 89000
+- 操作系统: CentOS 7
 
 ### 3.写性能
 - 以下为**写入速度**：
@@ -69,7 +70,7 @@ Working on English version...
 
 #### 5.2.数据远小于内存（内存 64GB）
 - 此时不限制内存,系统内存为64GB
-- RocksDB的 `block_cache_size` 设为默认值(系统内存的一半)
+- RocksDB 的 `block_cache_size` 设为默认值(系统内存的一半)
 - 读95/99分位延迟数据为均匀分布测试结果
 ![read_qps_unlimied](img/read_qps_unlimied.png)
 ![read_latency_unlimied](img/read_latency_unlimied.png)
@@ -90,7 +91,7 @@ Working on English version...
 - 测试 InnoDB 时限制系统内存为 4.6G，除去系统占用， MySQL 所能使用的内存约为 4G
 - RocksDB 的 `block_cache_size` 设置为 1G
 - TerarkDB 需要的内存只有 3.02G，小于 4G，不影响性能
-- 读95/99分位延迟数据为**均匀**分布测试结果
+- 读95/99分位延迟数据为均匀分布测试结果
 ![read_qps_4g](img/read_qps_4g.png)
 ![read_latency_4g](img/read_latency_4g.png)
 
