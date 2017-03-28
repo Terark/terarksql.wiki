@@ -39,9 +39,9 @@ Working on English version...
 
 #### 2.1.硬件配置
 
-- Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz
-- DDR4 16G @ 1866 MHz x4 (64G Total)
-- INTEL 730 IOPS 89000
+- CPU: Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz x2 (共16核32线程)
+- 内存: DDR4 16G @ 1866 MHz x4 (64G Total)
+- SSD: INTEL 730 IOPS 89000
 
 ### 3.写性能
 - 以下为**写入速度**：
