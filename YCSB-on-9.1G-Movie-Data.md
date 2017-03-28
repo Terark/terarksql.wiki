@@ -25,7 +25,7 @@ Working on English version...
 - 测试工具
   - YCSB([https://github.com/Terark/YCSB-mongo](https://github.com/Terark/YCSB-mongo))
 - 测试数据
-  - 由于YCSB的数据都是纯随机字符串生成的，离用户的真实场景相差较大，我们采用了[Amazon movie data (~8 million reviews)](https://snap.stanford.edu/data/web-Movies.html)数据进行测试
+  - 由于YCSB的数据都是纯随机字符串生成的，离用户的真实场景相差较大，我们采用了 [Amazon movie data (~8 million reviews)](https://snap.stanford.edu/data/web-Movies.html) 数据进行测试
 - 测试数据集尺寸
   - 约为9.1GB
   - 约800万条数据
@@ -40,9 +40,8 @@ Working on English version...
 #### 2.1.硬件配置
 
 - Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz
-- Kingston 16G @ 1866 MHz x4 (64G Total)
-- INTEL SSDSC2BP48 0420 (256G SSD)
-- CentOS 7
+- DDR4 16G @ 1866 MHz x4 (64G Total)
+- INTEL 730 IOPS 89000
 
 ### 3.写性能
 - 以下为**写入速度**：
@@ -81,7 +80,7 @@ Working on English version...
 - 此时使用 cgroups 限制内存为 8G
 - 测试 InnoDB 时限制系统内存为 8.6G,除去系统占用, MySQL 所能使用内存约为 8G
 - RocksDB 的 `block_cache_size` 设置为 2G
-- TerarkDB 需要的内存只有 2.68G，远小于 8G，不影响性能
+- TerarkDB 需要的内存只有 3.02G，远小于 8G，不影响性能
 - 读95/99分位延迟数据为均匀分布测试结果
 ![read_qps_8g](img/read_qps_8g.png)
 ![read_latency_8g](img/read_latency_8g.png)
@@ -90,7 +89,7 @@ Working on English version...
 - 此时限制内存为4G
 - 测试 InnoDB 时限制系统内存为 4.6G, 除去系统占用, MySQL 所能使用的内存约为 4G
 - RocksDB 的 `block_cache_size` 设置为 1G
-- TerarkDB 需要的内存只有 2.68G，小于 4G，不影响性能
+- TerarkDB 需要的内存只有 3.02G，小于 4G，不影响性能
 - 读95/99分位延迟数据为均匀分布测试结果
 ![read_qps_4g](img/read_qps_4g.png)
 ![read_latency_4g](img/read_latency_4g.png)
