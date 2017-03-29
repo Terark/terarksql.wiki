@@ -2,12 +2,12 @@
 
 ## English
 ### Table of Contents
-- 1. Introduction
-- 2. Test Method
-  - 2.1. Environment
-- 3. Writing Performance
-- 4. Compression
-- 5. Reading Performance
+- 1.&nbsp;Introduction
+- 2.&nbsp;Test Method
+  - 2.1.&nbsp;Environment
+- 3.&nbsp;Writing Performance
+- 4.&nbsp;Compression
+- 5.&nbsp;Reading Performance
   - 5.1. Data Much Smaller than Memory (Memory 64GB)
   - 5.2. Data Smaller than Memory (Memory 8GB)
   - 5.3. Data Larger than Memory (Memory 4GB)
