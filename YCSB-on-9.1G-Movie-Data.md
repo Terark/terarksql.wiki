@@ -2,16 +2,16 @@
 
 ## English
 ### Table of Contents
-- 1.Introduction
-- 2.Test Method
-  - 2.1.Environment
-- 3.Writing Performance
-- 4.Compression
-- 5.Reading Performance
-  - 5.1.Data Much Smaller than Memory (Memory 64GB)
-  - 5.2.Data Smaller than Memory (Memory 8GB)
-  - 5.3.Data Larger than Memory (Memory 4GB)
-  - 5.4.Data Much Larger than Memory (Memory 2GB)
+- 1. Introduction
+- 2. Test Method
+  - 2.1. Environment
+- 3. Writing Performance
+- 4. Compression
+- 5. Reading Performance
+  - 5.1. Data Much Smaller than Memory (Memory 64GB)
+  - 5.2. Data Smaller than Memory (Memory 8GB)
+  - 5.3. Data Larger than Memory (Memory 4GB)
+  - 5.4. Data Much Larger than Memory (Memory 2GB)
 
 ### 1. Introduction
 [MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb) is a MySQL distribution that uses TerarkDB as its storage engine. We integrate TerarkDB into MySQL via [MyRocks](https://github.com/facebook/mysql-5.6), which is a modification of MySQL that uses RocksDB as its storage engine, powered by facebook.
@@ -86,7 +86,7 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 ![read_qps_8g](img/read_qps_8g.png)
 ![read_latency_8g](img/read_latency_8g.png)
 
-#### 5.4.Data Lager than Memory (Memory 4GB)
+#### 5.4. Data Lager than Memory (Memory 4GB)
 - Memory was limited to 4G
 - InnoDB needs 4.6G memory since system will cost about 0.6GB
 - RocksDB's `block_cache_size` was set to 1G
@@ -95,7 +95,7 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 ![read_qps_4g](img/read_qps_4g.png)
 ![read_latency_4g](img/read_latency_4g.png)
 
-#### 5.5.Data Much Larger than Memory (Memory 2GB)
+#### 5.5. Data Much Larger than Memory (Memory 2GB)
 - Memory was limited to 2G
 - InnoDB uses about 2.6GB memory in total including `0.6GB` of the system cost
 - RocksDB's `block_cache_size` is set to 500M
