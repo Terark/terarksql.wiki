@@ -20,7 +20,7 @@
 - Test Tools
   - YCSB([https://github.com/Terark/YCSB-mongo](https://github.com/Terark/YCSB-mongo))
 - Test Dataset
-  - Since YCSB's default datasets are generated from random string, way too far from real-world scenarios. So we changed YCSB, make it use [Amazon movie data (~8 million reviews)](https://snap.stanford.edu/data/web-Movies.html) as test dataset.
+  - Since YCSB's default datasets are generated from random string, way too far from real-world scenarios. So we changed YCSB, make it use [Amazon movie data (~8 million reviews)](https://snap.stanford.edu/data/web-Movies.html) as the testing dataset.
 - Dataset Size
   - About 9.1GB
   - About 8 million records
@@ -40,6 +40,7 @@
 - OS: CentOS 7
 
 ### 3. Writing Performance
+
 - **Writing Speed**:
 ![insert_ops](img/insert_ops.png)
 - **Writing  95/99 Percentile Latency**:
@@ -60,8 +61,8 @@ Original dataset is about 9.1GB，8 million records，1KB for each record.
 - All reading tests use 16 threads, one connection per thread.
 
 - InnoDB uses default settings
-  - Since `InnoDB` uses file I/O API for data reading, `cgroups` can't limit its memory usage, so we use system Kernal settings to do that.
-- RocksDB enabled `allow_mmap_reads` so `cgroups` can limit its memory usage. Set `BlockSize` to 16k
+  - Since `InnoDB` uses file API directly for data reading, `cgroups` can't limit its memory usage, so we use system kernal settings to do that.
+- RocksDB enabled `allow_mmap_reads` so `cgroups` can limit its memory usage and we set `BlockSize` to 16k
 - TerarkDB uses default option settings（TerarkDB enable `allow_mmap_reads` by default）
 
 All reading tests are using **uniform distribution** and **zipf distribution**
@@ -79,9 +80,9 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 #### 5.3. Data Smaller than Memory (Memory 8GB)
 - `cgroups` limits the total memory to 8G
 - InnoDB's test uses `8.6G` memory since the OS uses about `0.6 GB`
-- RocksDB's `block_cache_size` was set to 2G
-- TerarkDB only needs `3.02G` memory, much lesser than 8G, so it wasn't effected.
-- Read 95/99 percentile latency was `uniform distributon`
+- RocksDB's `block_cache_size` is set to 2G
+- TerarkDB only needs `3.02G` memory, much lesser than 8G, so it will not be effected.
+- Read 95/99 percentile latency is under `uniform distributon`
 ![read_qps_8g](img/read_qps_8g.png)
 ![read_latency_8g](img/read_latency_8g.png)
 
@@ -89,17 +90,17 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 - Memory was limited to 4G
 - InnoDB needs 4.6G memory since system will cost about 0.6GB
 - RocksDB's `block_cache_size` was set to 1G
-- TerarkDB only needs 3.02G，which is lesser than 4G and wasn't effected
-- Reading 95/99 percentile latency was using `uniform distribution`
+- TerarkDB only needs 3.02G，which is lesser than 4G and will not be effected
+- Reading 95/99 percentile latency is under `uniform distribution`
 ![read_qps_4g](img/read_qps_4g.png)
 ![read_latency_4g](img/read_latency_4g.png)
 
 #### 5.5.Data Much Larger than Memory (Memory 2GB)
 - Memory was limited to 2G
-- InnoDB 时限制系统内存为 2.6G，除去系统占用，MySQL 所能使用的内存约为 2G
-- RocksDB 的 `block_cache_size` 设置为 500M
-- 此种情况下 RocksDB 和 InnoDB 都达不到需要的内存，瓶颈在于文件 IO，速度严重下降。 TerarkDB 因将数据压缩至 2.5G，和内存大小相差不大，仍然保持较好的性能
-- 读 95/99 分位延迟数据为均匀分布测试结果
+- InnoDB uses about 2.6GB memory in total including `0.6GB` of the system cost
+- RocksDB's `block_cache_size` is set to 500M
+- In this scenario, both RocksDB and InnoDB can't have enough memory, the bottom neck is disk IO and impacted the performance significantly. Since TerarkDB compressed data into about `2.5GB`, so its memory inefficient is not so serious.
+- Reading 95/99 percentile latency is under `uniform distribution` for the test
 ![read_qps_2g](img/read_qps_2g.png)
 ![read_latency_2g](img/read_latency_2g.png)
 
@@ -172,7 +173,7 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 - RocksDB 启用 `allow_mmap_reads` 选项，以便使用 cgroups 限制内存，BlockSize 为 16k
 - TerarkDB 使用默认配置选项（TerarkDB 默认启用 `allow_mmap_reads`）
 
-所有的读测试均分为**均匀分布**与**齐普夫（zipf）分布**（齐普夫（zipf）分布待测）。
+所有的读测试均分为**均匀分布**与**齐普夫（zipf）分布**。
 
 #### 5.2.数据远小于内存（内存 64GB）
 - 此时不限制内存，系统内存为 64GB
