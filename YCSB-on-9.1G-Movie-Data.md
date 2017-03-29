@@ -13,8 +13,95 @@
   - 5.3.Data Larger than Memory (Memory 4GB)
   - 5.4.Data Much Larger than Memory (Memory 2GB)
 
-### 1.Introduction
-on going
+### 1. Introduction
+[MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb) is a MySQL distribution that uses TerarkDB as its storage engine. We integrate TerarkDB into MySQL via [MyRocks](https://github.com/facebook/mysql-5.6), which is a modification of MySQL that uses RocksDB as its storage engine, powered by facebook.
+
+### 2. Test Method
+- Test Tools
+  - YCSB([https://github.com/Terark/YCSB-mongo](https://github.com/Terark/YCSB-mongo))
+- Test Dataset
+  - Since YCSB's default datasets are generated from random string, way too far from real-world scenarios. So we changed YCSB, make it use [Amazon movie data (~8 million reviews)](https://snap.stanford.edu/data/web-Movies.html) as test dataset.
+- Dataset Size
+  - About 9.1GB
+  - About 8 million records
+  - About 1KB per record
+- Storage Engines
+  - MySQL + InnoDB (InnoDB for short)
+  - [MySQL on RocksDB](https://github.com/facebook/mysql-5.6)，uses RocksDB as storage engine（aka. MyRocks）, RocksDB for short
+  - [MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb)，uses TerarkDB as storage engine (TerarkDB for short)
+- All reading tests are using `uniform distribution` and `zipf distributon`
+- We've caculated 95/99 percentile latency for all reading tests
+
+#### 2.1. Envrionment
+
+- CPU: Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz x2 （16 cores in total with 32 threads）
+- Memory: DDR4 16G @ 1866 MHz x4 （共64G）
+- SSD: INTEL 730 IOPS 89000
+- OS: CentOS 7
+
+### 3. Writing Performance
+- **Writing Speed**:
+![insert_ops](img/insert_ops.png)
+- **Writing  95/99 Percentile Latency**:
+![insert_latency](img/insert_latency.png)
+
+### 4. Compression Ratio
+Original dataset is about 9.1GB，8 million records，1KB for each record.
+
+- Disk Usage:
+
+![storage_size](img/storage_size.png)
+
+### 5. Reading Performance
+
+#### 5.1. Basic Settings
+- Memory limitation archived by `cgroups`
+- Client side application in all tests are running from separated machine in the same local network(Connected with 1000M switcher)
+- All reading tests use 16 threads, one connection per thread.
+
+- InnoDB uses default settings
+  - Since `InnoDB` uses file I/O API for data reading, `cgroups` can't limit its memory usage, so we use system Kernal settings to do that.
+- RocksDB enabled `allow_mmap_reads` so `cgroups` can limit its memory usage. Set `BlockSize` to 16k
+- TerarkDB uses default option settings（TerarkDB enable `allow_mmap_reads` by default）
+
+All reading tests are using **uniform distribution** and **zipf distribution**
+
+#### 5.2. Data Much Smaller than Memory (Memory 64GB)
+- Physical memory is 64GB
+- RocksDB's `block_cache_size` was set to half of total memory(whici is its default behavior)
+- Reading 95/99 percentile latency was `uniform distributon`
+![read_qps_unlimied](img/read_qps_unlimied.png)
+![read_latency_unlimied](img/read_latency_unlimied.png)
+
+- Memory Usage
+![memory_usage](img/memory_usage.png)
+
+#### 5.3. Data Smaller than Memory (Memory 8GB)
+- `cgroups` limits the total memory to 8G
+- InnoDB's test uses `8.6G` memory since the OS uses about `0.6 GB`
+- RocksDB's `block_cache_size` was set to 2G
+- TerarkDB only needs `3.02G` memory, much lesser than 8G, so it wasn't effected.
+- Read 95/99 percentile latency was `uniform distributon`
+![read_qps_8g](img/read_qps_8g.png)
+![read_latency_8g](img/read_latency_8g.png)
+
+#### 5.4.Data Lager than Memory (Memory 4GB)
+- Memory was limited to 4G
+- InnoDB needs 4.6G memory since system will cost about 0.6GB
+- RocksDB's `block_cache_size` was set to 1G
+- TerarkDB only needs 3.02G，which is lesser than 4G and wasn't effected
+- Reading 95/99 percentile latency was using `uniform distribution`
+![read_qps_4g](img/read_qps_4g.png)
+![read_latency_4g](img/read_latency_4g.png)
+
+#### 5.5.Data Much Larger than Memory (Memory 2GB)
+- Memory was limited to 2G
+- InnoDB 时限制系统内存为 2.6G，除去系统占用，MySQL 所能使用的内存约为 2G
+- RocksDB 的 `block_cache_size` 设置为 500M
+- 此种情况下 RocksDB 和 InnoDB 都达不到需要的内存，瓶颈在于文件 IO，速度严重下降。 TerarkDB 因将数据压缩至 2.5G，和内存大小相差不大，仍然保持较好的性能
+- 读 95/99 分位延迟数据为均匀分布测试结果
+![read_qps_2g](img/read_qps_2g.png)
+![read_latency_2g](img/read_latency_2g.png)
 
 
 <br/>
@@ -36,7 +123,9 @@ on going
   - 5.4.数据远大于内存（内存 2GB）
 
 ### 1.前言
-[MyRocks](https://github.com/facebook/mysql-5.6) 是使用了 [RocksDB](https://github.com/facebook/rocksdb) 作为存储引擎的 MySQL，[MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb) 是使用我们替换了 SST (Static Sorted Table) 后的 RocksDB 作为存储引擎的 MySQL。
+[MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb) 是使用我们替换了 SST (Static Sorted Table) 后的 RocksDB 作为存储引擎的 MySQL。
+
+[MyRocks](https://github.com/facebook/mysql-5.6) 是使用了 [RocksDB](https://github.com/facebook/rocksdb) 作为存储引擎的 MySQL，我们是通过 MyRocks 将 TerarkDB 集成进入 MySQL的。
 
 ### 2.测试方式
 - 测试工具
