@@ -3,7 +3,8 @@
 MySQL on TerarkDB is a MySQL distribution that uses [TerarkDB](http://github.com/terark/terarkdb/wiki) as its storage engine, We integrated our TerarkDB into MySQL via `MyRocks`.
 
 ## Try MySQL on TerarkDB
-Coming soon...
+- [[Binary Installation]]
+- Build from Source
 
 
 ## FAQ
