@@ -3,7 +3,7 @@
 大概两周前开始对公司的新产品集成了 TerarkDB 的 MyRocks 进行性能测试，主要内容为测试并对比官方原版的 MySQL（记为 MySQL with InnoDB）、facebook 的 MyRocks（记为 MySQL with RocksDB）以及集成了 TerarkDB 的 MyRocks （记为 MySQL with TerarkDB）的写与随机读性能。过程较为曲折，故这里做个总结。
 
 
-### 1.OLAP 与 OLTP
+### 1. OLAP 与 OLTP
 开始测试前，在公司前辈的指点下最先找到的是 TPC（Transaction Processing Performance Council，事务处理性能委员会）规范下的测试工具 TPC-H。
 
 
@@ -13,14 +13,14 @@ TPC-H 本身并未适配 MySQL，先要对 TPC-H 的源码和生成的 SQL 脚�
  的随机读性能，所以 TPCC-MySQL 也不符合我们此次测试的要求。
 
 
-### 2.YCSB
+### 2. YCSB
 最后，在与公司前辈们商量后，确定使用 Yahoo 的 YCSB（Yahoo! Cloud Serving Benchmark）进行 benchmark 测试。它内置了对常见NoSQL数据库和数据网格产品的支持，而且安装使用简单，还能自由扩展测试数据类型和支持的数据库产品，能自定义压力测试的读写比例以及请求操作的数据分布。但是美中不足的是 YCSB 使用的测试数据是随机生成的无意义字符串，而我们希望测试能够最大限度的接近实际应用时的场景。
 
 
 所以最后综合考虑，使用公司之前用于测试 Mongo on TerarkDB 的修改版的 YCSB。YCSB 修改版中修改的内容是将 YCSB 测试客户端的加载数据模块中随机生成无意义字符串部分替换成读取 [Amazon movie data](https://snap.stanford.edu/data/web-Movies.html)（平均每条数据大约 1KB，约有 800万条数据，共约 9.1GB）数据。但是之前对 YCSB 做修改的是已经离职的同事，当时的需求是测试 Mongo on TerarkDB，所做的修改并没有适配到 MySQL（jdbc）。但是之前并没有留下相关文档，所以现在只能阅读源码并对照着 GitHub 上修改版与原版的区别，将修改适配到 MySQL（jdbc）部分。对应的修改完成后，编译运行却又报各种错，通过错误信息在源码中查找问题所在，最后大部分的错误是由于修改后的一些配置项没有设置导致的。将缺少的对应配置项添加上，最后编译运行无误，这回终于找到合适的性能测试工具了。这也说明无论项目大小，写好相关文档都是必须的。
 
 
-### 3.cgroups 和 MySQL
+### 3. cgroups 和 MySQL
 测试的数据源大小大概为 9.1GB，理论上估计经过 TerarkDB 压缩后大概为 3G 大小，经过 RocksDB 压缩后大概 4~5G 大小。为了模拟实际应用环境下的各种情况，按内存与数据集大小关系分为四种类别的测试：数据远小于内存（此测试中内存为 64GB），数据略小于内存（此测试中内存为 8GB），数据略大于内存（此测试中内存为 4GB）以及数据大于内存（此测试中内存为 2GB）。我们进行测试的服务器的内存条是 4 条 1866MHz 16G，一共 64G，那么需要进行后三种测试则必须使用某种手段限制系统或者数据库所能使用的内存大小。
 
 
@@ -33,7 +33,7 @@ TPC-H 本身并未适配 MySQL，先要对 TPC-H 的源码和生成的 SQL 脚�
 这个方法并没有完全奏效，之前因为使用 CGroup 来限制数据库内存使用，而且测试服务器的内存足够大，可以把 YCSB 测试客户端和数据库服务端运行在同一台机器上，而现在使用修改内核参数限制系统内存使用来限制数据库内存占用，YCSB 测试客户端的内存占用不好计算且在只有 2G 内存时，YCSB 测试客户端甚至都启动不了。为了解决这个问题，便只能把 YCSB 客户端运行在同内网下的其他电脑中，而这样就导致了前后测试的环境不一致。为了保证测试结果具有较高的可信度和对比性，所有的测试需要重新开始。需要测试的数据库限制不同的占用内存运行在服务器中，而 YCSB 测试客户端则统一运行在统一内网的另一台电脑中。
 
 
-### 4.虚拟机与千兆交换机
+### 4. 虚拟机与千兆交换机
 测试继续，似乎是劫数未尽，测试的结果依旧是异常的。测试数据加载时，测得插入操作的 OPS 较之前有所降低，由于存在网络开销，这个测得的数据看上去似乎也合理。但是对于随机读操作测试，在内存足够的情况下，理论上 OPS 大幅度增加，但测出的 OPS 远小于预期以及之前 YCSB 客户端和数据库服务端在同一台机器下的结果。仔细观察测试得出的结果，整体的数据都有下降，但在这些结果中 OPS
  本该达到 1 万以上且相互间差距较大的测试项现在都只有 6 千上下。而在测试时观察到 YCSB 客户端所占的网速一直在 10MB/s，可能是网速的问题。问过前辈们，果然内网的路由器仅是百兆的，所以虽然数据库和 YCSB 测试客户端同在一个内网下，但是网速上限也仅有 10MB/s 。测试中每次条数据大约 1KB，加上协议与各种附加信息，6千的 OPS 差不多达到了网速的上限。这也就导致所有大于 6 千 OPS 的测试项结果都只能达到 6 千。这种方案也失效了。
 
@@ -44,11 +44,14 @@ TPC-H 本身并未适配 MySQL，先要对 TPC-H 的源码和生成的 SQL 脚�
 和前辈们说明以上各种情况，经过讨论后，得出最后的解决办法：将测试服务器所在的内网的百兆路由器换成千兆交换机，然后将 YCSB 客户端运行在同内网下的其他电脑中。买来新的交换机并安装好，现在内网的传输速度能达到 112MB/s，这下网速终于不会成为限制。测试终于能开始跑起来了。
 
 
-### 5.结果
+### 5. 结果
 最终的性能测试方案如下：使用 YCSB 作为测试工具，YCSB 使用 Amazon movie data 作为数据源，YCSB 测试客户端运行在同内网下的其他机器中，内网使用千兆网连接；测试按照实际使用中的不同场景分为数据远小于内存、数据略小于内存、数据略大于内存、数据远小于内存四种情况，测试项有写操作 OPS、写操作 95/99分位延迟、所有数据写入后的磁盘空间占用、读操作 OPS 和 95/99 分位延迟（包括 Uniform 分布 和 Zipfian 分布）。
 
 
-最后的测试结果可在[这里](https://github.com/Terark/mysql-on-terarkdb/wiki/YCSB-on-9.1G-Movie-Data)看到。在所有的测试中，都开启了 16 个线程，每个线程各启动一个连接。在写测试中，MySQL on TerarkDB 和 MySQL on RocksDB 的写入速度相差无几，都远优于 MySQL on InnoDB；但是在磁盘空间占用方面，MySQL on InnoDB 因使用 B-Tree 结构，9.1GB 的数据完全插入后磁盘空间占用达到了 16GB，MySQL on RocksDB 使用块压缩，经其压缩后数据占用空间为 4.3GB，而经过 TerarkDB 压缩后磁盘占用仅有 2.5GB，由此可以看到 TerarkDB 具有极高的压缩率。但是极高的压缩率并没有降低 TerarkDB 的读性能。在随机读测试中，内存足够的情况下，MySQL on TerarkDB 的随机读性能和 MySQL on RocksDB 相差不多，但是 MySQL on InnoDB 和 MySQL on RocksDB 的内存占用却远高于 MySQL on TerarkDB，前两者占用的内存分别为 13.62GB 和 12.29GB，而 MySQL on TerarkDB 因不需要专用缓存，仅使用 mmap，整个 DB 只有 mmap 的文件系统缓存这一层缓存，大幅度降低内存用量，在整个读测试中仅仅使用了 3.02GB 的内存。当数据库的内存用量限制到 8GB 时，MySQL on InnoDB 和 MySQL on RocksDB 的随机读 OPS 都有较大幅度的下降，MySQL on TerarkDB 因仅需要 3.02 GB 的内存，性能并没有任何的下降。当数据库的内存用量限制到 4GB 时，内存不足以缓存数据，MySQL on RocksDB 因需要进行频繁的解压缩操作，随机读性能急剧下降，读操作 95/99 分位延迟也急剧提高；而同 8G 内存时一样 MySQL on TerarkDB 仅仅只需 3.02GB 的内存，对于性能几乎没有影响。而最后在内存极度缺乏，仅仅只有 2GB 时，此时数据库的性能瓶颈在于文件 IO，MySQL on InnoDB 和 MySQL on RocksDB 的随机读 OPS 都下降到 1万以下，而因为数据经 TerarkDB 压缩后仅只有 2.5GB，加上本身所需的内存也较少，MySQL on TerarkDB 在这种情况下仍然保持着很高的随机读性能。TerarkDB 的超高压缩率和超高的随机读性能的优势在这里很明显的体现了出来。
+最后的测试结果可在[这里](https://github.com/Terark/mysql-on-terarkdb/wiki/YCSB-on-9.1G-Movie-Data)看到。在所有的测试中，都开启了 16 个线程，每个线程各启动一个连接。在写测试中，MySQL on TerarkDB 和 MySQL on RocksDB 的写入速度相差无几，都远优于 MySQL on InnoDB；但是在磁盘空间占用方面，MySQL on InnoDB 因使用 B-Tree 结构，9.1GB 的数据完全插入后磁盘空间占用达到了 16GB，MySQL on RocksDB 使用块压缩，经其压缩后数据占用空间为 4.3GB，而经过 TerarkDB 压缩后磁盘占用仅有 2.5GB，由此可以看到 TerarkDB 具有极高的压缩率。
+
+
+但是极高的压缩率并没有降低 TerarkDB 的读性能。在随机读测试中，内存足够的情况下，MySQL on TerarkDB 的随机读性能和 MySQL on RocksDB 相差不多，但是 MySQL on InnoDB 和 MySQL on RocksDB 的内存占用却远高于 MySQL on TerarkDB，前两者占用的内存分别为 13.62GB 和 12.29GB，而 MySQL on TerarkDB 因不需要专用缓存，仅使用 mmap，整个 DB 只有 mmap 的文件系统缓存这一层缓存，大幅度降低内存用量，在整个读测试中仅仅使用了 3.02GB 的内存。当数据库的内存用量限制到 8GB 时，MySQL on InnoDB 和 MySQL on RocksDB 的随机读 OPS 都有较大幅度的下降，MySQL on TerarkDB 因仅需要 3.02 GB 的内存，性能并没有任何的下降。当数据库的内存用量限制到 4GB 时，内存不足以缓存数据，MySQL on RocksDB 因需要进行频繁的解压缩操作，随机读性能急剧下降，读操作 95/99 分位延迟也急剧提高；而同 8G 内存时一样 MySQL on TerarkDB 仅仅只需 3.02GB 的内存，对于性能几乎没有影响。而最后在内存极度缺乏，仅仅只有 2GB 时，此时数据库的性能瓶颈在于文件 IO，MySQL on InnoDB 和 MySQL on RocksDB 的随机读 OPS 都下降到 1万以下，而因为数据经 TerarkDB 压缩后仅只有 2.5GB，加上本身所需的内存也较少，MySQL on TerarkDB 在这种情况下仍然保持着很高的随机读性能。TerarkDB 的超高压缩率和超高的随机读性能的优势在这里很明显的体现了出来。
 
 
 到此这次坎坷的性能测试也终于完成了，最后的结果也符合预期。
