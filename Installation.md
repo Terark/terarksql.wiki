@@ -115,8 +115,7 @@ mkdir terark-tempdir
 sudo chown -R mysql:mysql terark-tempdir
 sudo env LD_LIBRARY_PATH=path/to/terark-package/terark_zip_table/lib:$LD_LIBRARY_PATH \
 TerarkZipTable_localTempDir=$PWD/terark-tempdir \
-support-files/mysql.server start \ 
---defaults-file=path/to/my.cnf
+support-files/mysql.server start
 ```
 More options can be found [here](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#33enable-terark-algorithms).
 
