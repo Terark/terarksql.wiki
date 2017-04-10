@@ -33,7 +33,7 @@ Then run
 ```
 export WITH_TERARKDB=path/to/terark-package/terark_zip_table
 ```
-to export WITH_TERARKDB to enviroment variables in order to add static terark library when compile. 
+to export WITH_TERARKDB to enviroment variables in order to add terark library when compile. 
 
 Add libdivsufsort to PATH:
 ```
@@ -107,8 +107,8 @@ scripts/mysql_install_db --basedir=/usr/local/mysql-on-terarkdb \
 --log-bin=/usr/local/mysql-on-terarkdb/data/terark-1-bin
 ```
 
-#### 8.Add TerarkZipTable_localTempdir enviroment variables to enable TerarkZipTable:
-To enable Terark algorithms, we need to set the environment variables. Only `TerarkZipTable_localTempDir` are required, the rest of them could be left as default, it shall works good in most cases:
+#### 8.Add TerarkZipTable_localTempdir enviroment variables to enable TerarkZipTable
+To enable Terark algorithms, you need to set the environment variables. Only `TerarkZipTable_localTempDir` are required, the rest of them could be left as default, it shall works good in most cases:
 ```
 cd /usr/local/mysql-on-terarkdb
 mkdir terark-tempdir
