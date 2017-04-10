@@ -11,7 +11,10 @@ libssl-dev liblz4-dev gdb git
 
 #### 2.Clone the project and submodules
 ```
-git clone https://github.com/Terark/mysql-5.6.git
+git clone https://github.com/Terark/mysql-on-terarkdb
+cd mysql-on-terarkdb
+git submodule init
+git submodule update
 cd mysql-5.6
 git submodule init
 git submodule update
@@ -28,13 +31,13 @@ drwxrwxr-x 2 terark terark 4096 3月   8 10:03 terark-zip-rocksdb/
 ```
 Then run 
 ```
-export WITH_TEROCKS=path/to/terark-package/terark_zip_table
+export WITH_TERARKDB=path/to/terark-package/terark_zip_table
 ```
- export WITH_TEROCKS to enviroment variables in order to add static terark library when compile. 
+to export WITH_TERARKDB to enviroment variables in order to add static terark library when compile. 
 
 Add libdivsufsort to PATH:
 ```
-export PATH=path/to/terark-package/libdivsufsort:$PATH
+export LD_LIBRARY_PATH=path/to/terark-package/libdivsufsort:$LD_LIBRARY_PATH
 ```
 
 
@@ -72,22 +75,69 @@ collation-server=latin1_bin #(or utf8_bin, binary)
 log-bin
 binlog-format=ROW
 ```
+and there a example of my.cnf:
+```
+[mysqld]
+rocksdb
+default-storage-engine=rocksdb
+skip-innodb
+default-tmp-storage-engine=MyISAM
+collation-server=latin1_bin
+
+user = mysql
+bind-address = 0.0.0.0
+
+back_log=600
+max_connections = 6000
+
+datadir = /usr/local/mysql-on-terarkdb/data
+log-bin = /usr/local/mysql-on-terarkdb/data/mysql
+
+binlog-format=ROW
+secure_file_priv=""
+```
 
 
 #### 7.Initlize MySQL
 ```
+sudo env LD_LIBRARY_PATH=path/to/terark-package/terark_zip_table/lib:$LD_LIBRARY_PATH \
+TerarkZipTable_localTempDir=$PWD/terark-tempdir \
 scripts/mysql_install_db --basedir=/usr/local/mysql-on-terarkdb \
---datadir=/usr/local/mysql-on-terarkdb/data \
---user=mysql --log-bin=/usr/local/mysql-on-terarkdb/data/terark-1-bin
+--datadir=/usr/local/mysql-on-terarkdb/data --user=mysql \
+--log-bin=/usr/local/mysql-on-terarkdb/data/terark-1-bin
 ```
 
 #### 8.Add TerarkZipTable_localTempdir enviroment variables to enable TerarkZipTable:
 To enable Terark algorithms, we need to set the environment variables. Only `TerarkZipTable_localTempDir` are required, the rest of them could be left as default, it shall works good in most cases:
 ```
 cd /usr/local/mysql-on-terarkdb
-mkdir terark-datadir
-sudo env TerarkZipTable_localTempDir=$PWD/terark-tempdir \
+mkdir terark-tempdir
+sudo chown -R mysql:mysql terark-tempdir
+sudo env LD_LIBRARY_PATH=path/to/terark-package/terark_zip_table/lib:$LD_LIBRARY_PATH \
+TerarkZipTable_localTempDir=$PWD/terark-tempdir \
 support-files/mysql.server start \ 
 --defaults-file=path/to/my.cnf
 ```
 More options can be found [here](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#33enable-terark-algorithms).
+
+#### 9.Check whether TerarkDB works
+```
+mysql -uroot -h0.0.0.0
+select * from information_schema.ROCKSDB_CF_OPTIONS where OPTION_TYPE='TABLE_FACTORY_NAME';
+```
+If the output is:
+```
++------------+--------------------+----------------+
+| CF_NAME    | OPTION_TYPE        | VALUE          |
++------------+--------------------+----------------+
+| __system__ | TABLE_FACTORY_NAME | TerarkZipTable |
+| default    | TABLE_FACTORY_NAME | TerarkZipTable |
++------------+--------------------+----------------+
+```
+it means TerarkDB works.
+
+And you can run
+```
+select * from information_schema.ROCKSDB_TF_OPTIONS;
+```
+in mysql client commandline to check the TerarkZipTable options you set before.
