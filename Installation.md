@@ -100,7 +100,9 @@ secure_file_priv=""
 
 #### 7.Initlize MySQL
 ```
-sudo scripts/mysql_install_db --basedir=/usr/local/mysql-on-terarkdb \
+cd /usr/local/mysql-on-terarkdb
+sudo env LD_LIBRARY_PATH=path/to/terark-package/terark_zip_table/lib:$LD_LIBRARY_PATH \
+scripts/mysql_install_db --basedir=/usr/local/mysql-on-terarkdb \
 --datadir=/usr/local/mysql-on-terarkdb/data --user=mysql \
 --log-bin=/usr/local/mysql-on-terarkdb/data/terark-1-bin
 ```
@@ -108,7 +110,6 @@ sudo scripts/mysql_install_db --basedir=/usr/local/mysql-on-terarkdb \
 #### 8.Add TerarkZipTable_localTempdir enviroment variables to enable TerarkZipTable
 To enable Terark algorithms, you need to set the environment variables. Only `TerarkZipTable_localTempDir` are required, the rest of them could be left as default, it shall works good in most cases:
 ```
-cd /usr/local/mysql-on-terarkdb
 mkdir terark-tempdir
 sudo chown -R mysql:mysql terark-tempdir
 sudo env LD_LIBRARY_PATH=path/to/terark-package/terark_zip_table/lib:$LD_LIBRARY_PATH \
