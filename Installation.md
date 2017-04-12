@@ -37,7 +37,7 @@ to export WITH_TERARKDB to enviroment variables in order to add terark library w
 
 Add libdivsufsort to PATH:
 ```
-export LD_LIBRARY_PATH=path/to/terark-package/libdivsufsort:$LD_LIBRARY_PATH
+export PATH=path/to/terark-package/libdivsufsort:$PATH
 ```
 
 
@@ -100,9 +100,7 @@ secure_file_priv=""
 
 #### 7.Initlize MySQL
 ```
-sudo env LD_LIBRARY_PATH=path/to/terark-package/terark_zip_table/lib:$LD_LIBRARY_PATH \
-TerarkZipTable_localTempDir=$PWD/terark-tempdir \
-scripts/mysql_install_db --basedir=/usr/local/mysql-on-terarkdb \
+sudo scripts/mysql_install_db --basedir=/usr/local/mysql-on-terarkdb \
 --datadir=/usr/local/mysql-on-terarkdb/data --user=mysql \
 --log-bin=/usr/local/mysql-on-terarkdb/data/terark-1-bin
 ```
