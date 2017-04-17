@@ -107,11 +107,11 @@ fieldcount=8 # 测试表字段数
 
 ### 7. 加载数据
 ```
-bin/ycsb load jdbc -P workloads/worloadc -P conf/dbproperties -threads 16 > ycsb_movie_load_thread_16.txt
+bin/ycsb load jdbc -P workloads/worloadc -P conf/dbproperties -threads 16 > movie_load_thread_16.txt
 ```
-`-threads 16` 制定线程数为 16
+`-threads 16` 指定线程数为 16
 
 ### 8. 进行测试
 ```
-bin/ycsb run jdbc -s -P workloads/workloadc -P conf/db.properties -threads 16 > myrocks_terarkdb_movies_zipfian_read_thread_16_workloadc.txt
+bin/ycsb run jdbc -s -P workloads/workloadc -P conf/db.properties -threads 16 > workloadc_read_thread_16.txt
 ```
