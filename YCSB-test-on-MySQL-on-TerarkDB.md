@@ -53,7 +53,7 @@ create table usertable(YCSB_KEY varchar(255) primary key, productproductId varch
 ### 3. 下载、处理测试所需数据
 我们测试使用的是 [Amazon movie data](https://snap.stanford.edu/data/web-Movies.html)，下载存为 movie.txt
 
-使用以下命令处理下载下来的 movie.txt，将键值中的 / 去掉：
+使用以下命令处理下载下来的 movie.txt，将列名中的 / 去掉：
 ```
 sed 's,^\(\w*\)/,\1,' movie.txt > movie_ycsb.txt
 ```
