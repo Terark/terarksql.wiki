@@ -14,7 +14,7 @@ transaction-isolation=READ-COMMITTED
 
 datadir=path/to/myrocks/data
 port=3306
-user =mysql
+user=mysql
 
 rocksdb_max_open_files=-1
 rocksdb_base_background_compactions=1
