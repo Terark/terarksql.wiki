@@ -58,7 +58,7 @@ create table usertable(YCSB_KEY varchar(255) primary key, productproductId varch
 sed 's,^\(\w*\)/,\1,' movie.txt > movie_ycsb.txt
 ```
 
-### 4. 获取并编译YCSB
+### 4. 获取并编译 Terark 修改版的 YCSB
 ```
 git clone git@github.com:Terark/YCSB.git
 cd YCSB
