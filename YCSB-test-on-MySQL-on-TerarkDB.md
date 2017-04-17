@@ -51,7 +51,7 @@ create table usertable(YCSB_KEY varchar(255) primary key, productproductId varch
 ```
 
 ### 3. 下载、处理测试所需数据
-我们测试使用的是 [Amazon movie data](https://snap.stanford.edu/data/web-Movies.html),下载存为 movie.txt
+我们测试使用的是 [Amazon movie data](https://snap.stanford.edu/data/web-Movies.html)，下载存为 movie.txt
 
 使用以下命令处理下载下来的 movie.txt，将键值中的 / 去掉：
 ```
@@ -107,7 +107,7 @@ fieldcount=8 # 测试表字段数
 
 ### 7. 加载数据
 ```
-bin/ycsb load jdbc -P workloads/worloadc -P conf/dbproperties -threads 16 > ycsb_movie_load——thread_16.txt
+bin/ycsb load jdbc -P workloads/worloadc -P conf/dbproperties -threads 16 > ycsb_movie_load_thread_16.txt
 ```
 `-threads 16` 制定线程数为 16
 
