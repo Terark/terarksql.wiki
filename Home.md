@@ -37,7 +37,7 @@ As a storage engine of MySQL, RocksDB has already made a great improvement than 
   - TerarkDB 的**顺序读**比 TerarkDB 自身的**随机读**无明显优势
   - RocksDB/InnoDB 等传统存储引擎的**顺序读**比它们自身的**随机读**要快几百倍以上
 
-不推荐以下负载
+These workloads are not recommended:
 - 综合写操作占比过大（例如 30% 以上）
 - OLAP（需要大量顺序扫表）
 
@@ -79,7 +79,7 @@ TerarkDB 完全兼容 RocksDB，所以 [MySQL on TerarkDB](https://github.com/Te
   - TerarkDB 的**顺序读**比 TerarkDB 自身的**随机读**无明显优势
   - RocksDB/InnoDB 等传统存储引擎的**顺序读**比它们自身的**随机读**要快几百倍以上
 
-不推荐以下负载
+不推荐以下工作负载
 - 综合写操作占比过大（例如 30% 以上）
 - OLAP（需要大量顺序扫表）
 
