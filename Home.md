@@ -4,7 +4,7 @@ MySQL on TerarkDB is a MySQL distribution that uses [TerarkDB](http://github.com
 
 ## Try MySQL on TerarkDB
 - [[Binary Installation]]
-- Build from Source
+- Build from Source (TODO)
 
 
 ## Limitations
