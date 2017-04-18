@@ -15,12 +15,12 @@ TerarkDB is fully compatible with RocksDB, that means [MySQL on TerarkDB](https:
 As a storage engine of MySQL, RocksDB has already made a great improvement than InnoDB, but TerarkDB make it even better.
 
 - TerarkDB has a **MUCH BETTER** compression ratio than original RocksDB
-  - 即使单比较磁盘文件，TerarkDB 的压缩率也远高于官方 RocksDB
-  - 进一步比较内存占用，TerarkDB 的对比优势更加明显：可检索压缩、解决双缓存问题（传统块压缩无法解决）
+  - For disk file size, TerarkDB has much better compression ratio.
+  - For memory usage, TerarkDB has even better advantages: searchable compression, solved double cache problem(can't be solved under block compression).
   - Comparing to the traditional storage engine, TerarkDB can handle more data under the same memory while others can only take a little part of the data.
 - TerarkDB has a **MUCH FASTER** random read performance than original RocksDB
   - TerarkDB can search on compressed dataset without decompression while block compression needs decompression before reading.
-  - 引擎层面随机读性能相比官方 RocksDB 提升 200 倍以上，MySQL 层有固定的性能损耗，最终提升一般在 10 倍以上
+  - Random reading improved 200X than original RocksDB at engine level, 10X at MySQL layer since MySQL has other performance bottleneck.
 
 ## Try MySQL on TerarkDB
 - [[Binary Installation]]
