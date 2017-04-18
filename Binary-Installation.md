@@ -1,6 +1,6 @@
 ## Binary Installation
 
-#### 1.Download
+## 1.Download
 Download [mysql-on-terarkdb](https://terark.com/download/mysql_rocksdb/latest) and unpack it :
 
 ```
@@ -8,7 +8,7 @@ xz -d mysql-on-terarkdb-Linux-x86_64-g++-5.4-bmi2-1.tar.xz
 tar -xvf mysql-on-terarkdb-Linux-x86_64-g++-5.4-bmi2-1.tar
 ```
 
-#### 2.Configuration
+## 2.Configuration
 
 To enable RocksDB storage engine, you need to set at least the following parameters in `my.cnf`.
 
@@ -47,7 +47,7 @@ binlog-format=ROW
 secure_file_priv=""
 ```
 
-#### 3.Run
+## 3.Run
 
 ```
 cd mysql-on-terarkdb
@@ -59,7 +59,7 @@ To enable TerarkDB, you need to set the environment variables.
 
 Only `TerarkZipTable_localTempDir` are required, the rest of them could be left as default, it shall work well in most cases and more options can be found [here](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#33enable-terark-algorithms).
 
-#### 4.Check whether TerarkDB is enabled
+## 4.Check whether TerarkDB is enabled
 
 ```
 mysql -uroot -h0.0.0.0
