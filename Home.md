@@ -17,7 +17,7 @@ As a storage engine of MySQL, RocksDB has already made a great improvement than 
 - TerarkDB has a **MUCH BETTER** compression ratio than original RocksDB
   - For disk file size, TerarkDB has much better compression ratio.
   - For memory usage, TerarkDB has even better advantages: searchable compression, solved double cache problem(can't be solved under block compression).
-  - Comparing to the traditional storage engine, TerarkDB can handle more data under the same memory while others can only take a little part of the data.
+  - Comparing to the traditional storage engine, TerarkDB can handle more data under the same memory while others can only take a little part of the data.
 - TerarkDB has a **MUCH FASTER** random read performance than original RocksDB
   - TerarkDB can search on compressed dataset without decompression while block compression needs decompression before reading.
   - Random reading improved 200X than original RocksDB at engine level, 10X at MySQL layer since MySQL has other performance bottleneck.
@@ -27,7 +27,7 @@ As a storage engine of MySQL, RocksDB has already made a great improvement than 
 - [[Build from Source|Installation]]
 
 
-## Limitations
+## Notes
 ### MyRocks
 - MyRocks 基于 MySQL-5.6，同时也 Back port 了部分 MySQL-5.7 特有的功能
 - MyRocks 功能上相对原生 MySQL-5.6 有一些限制：[MyRocks-limitations](https://github.com/facebook/mysql-5.6/wiki/MyRocks-limitations)
@@ -37,9 +37,9 @@ As a storage engine of MySQL, RocksDB has already made a great improvement than 
   - TerarkDB 的**顺序读**比 TerarkDB 自身的**随机读**无明显优势
   - RocksDB/InnoDB 等传统存储引擎的**顺序读**比它们自身的**随机读**要快几百倍以上
 
-鉴于这些劣势，不推荐以下负载
-  - 综合写操作占比过大（例如 30% 以上）
-  - OLAP（需要大量顺序扫表）
+不推荐以下负载
+- 综合写操作占比过大（例如 30% 以上）
+- OLAP（需要大量顺序扫表）
 
 ## Contact US
 - contact@terark.com
@@ -79,9 +79,9 @@ TerarkDB 完全兼容 RocksDB，所以 [MySQL on TerarkDB](https://github.com/Te
   - TerarkDB 的**顺序读**比 TerarkDB 自身的**随机读**无明显优势
   - RocksDB/InnoDB 等传统存储引擎的**顺序读**比它们自身的**随机读**要快几百倍以上
 
-鉴于这些劣势，不推荐以下负载
-  - 综合写操作占比过大（例如 30% 以上）
-  - OLAP（需要大量顺序扫表）
+不推荐以下负载
+- 综合写操作占比过大（例如 30% 以上）
+- OLAP（需要大量顺序扫表）
 
 ## 联系我们
 - contact@terark.com
