@@ -10,16 +10,16 @@ MySQL on TerarkDB is a MySQL distribution that uses [TerarkDB](http://github.com
 - [TerarkDB](https://github.com/Terark/terarkdb) a RocksDB distribution that based on Terark's searchable compression technology, which gives MyRocks better compression ratio and random read performance.
 
 ## Advantages
-TerarkDB is fully compitable with RocksDB, that means [MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb) has exactly the same API with original RocksDB.
+TerarkDB is fully compatible with RocksDB, that means [MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb) has exactly the same API with original RocksDB.
 
 As a storage engine of MySQL, RocksDB has already made a great improvement than InnoDB, but TerarkDB make it even better.
 
 - TerarkDB has a **MUCH BETTER** compression ratio than original RocksDB
   - 即使单比较磁盘文件，TerarkDB 的压缩率也远高于官方 RocksDB
   - 进一步比较内存占用，TerarkDB 的对比优势更加明显：可检索压缩、解决双缓存问题（传统块压缩无法解决）
-  - 相比传统存储引擎，使用相同的内存，TerarkDB 可以装入所有数据，而其它存储引擎只能装入一小部分数据
-- TerarkDB 的随机读性能 **远高于** 官方 RocksDB
-  - TerarkDB 的可检索压缩专利技术，直接在压缩的数据上执行搜索，无需预先解压（传统块压缩需要先解压数据块）
+  - Comparing to the traditional storage engine, TerarkDB can handle more data under the same memory while others can only take a little part of the data.
+- TerarkDB has a **MUCH FASTER** random read performance than original RocksDB
+  - TerarkDB can search on compressed dataset without decompression while block compression needs decompression before reading.
   - 引擎层面随机读性能相比官方 RocksDB 提升 200 倍以上，MySQL 层有固定的性能损耗，最终提升一般在 10 倍以上
 
 ## Try MySQL on TerarkDB
