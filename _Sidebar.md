@@ -1,7 +1,7 @@
 - [[Home]]
 - Installations
   - [[Binary Installation]]
-  - Compile From Source
+  - [[Compile From Source|Installation]]
 - [[Benchmark]]
   - [[YCSB on 9.1G Movie Data]]
 - [[FAQ]]
