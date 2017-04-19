@@ -78,31 +78,60 @@ cd ycsb-jdbc-binding-0.10.0-SNAPSHOT
 编辑 conf/db.properties 配置连接信息
 ```
 jdbc.driver=com.mysql.jdbc.Driver
-db.url=jdbc:mysql://127.0.0.1:3306/ycsb #指定 MySQL server 所在的地址以及测试所用数据库
-db.user=root # 测试所使用用户
-db.passwd= # 用户对应密码（无则留空）
+
+\#指定 MySQL server 所在的地址以及测试所用数据库
+db.url=jdbc:mysql://127.0.0.1:3306/ycsb
+
+\# 测试所使用用户
+db.user=root
+
+\# 用户对应密码（无则留空）
+db.passwd=
 ```
 
 编辑 workloads/workloadc 配置测试信息
 ```
-recordcount=7911684 # 插入记录总数
-operationcount=10000 # 请求操作数
+\# 插入记录总数
+recordcount=7911684
+
+\# 请求操作数
+operationcount=10000
 workload=com.yahoo.ycsb.workloads.CoreWorkload
 
-readallfields=true # 是否读写所有的字段
+\# 是否读写所有的字段
+readallfields=true
+
 writeallfields=true
 
-readproportion=1 # 读操作比例
-updateproportion=0 # 更新操作比例
-scanproportion=0 # 扫描操作比例
-insertproportion=0 # 插入操作比例
 
-requestdistribution=zipfian # request 阶段时请求分布（uniform/zipfian）
+\# 读操作比例
+readproportion=1
 
-movie=true # 是否使用 movie 数据
-movie_path=path/to/movies_ycsb.txt # movie 数据所在目录
-sourcefromself=false # 为 false 时使用 movie 中的数据更新表
-fieldcount=8 # 测试表字段数
+\# 更新操作比例
+updateproportion=0
+
+\# 扫描操作比例
+scanproportion=0
+
+\# 插入操作比例
+insertproportion=0
+
+
+\# request 阶段时请求分布（uniform/zipform）
+requestdistribution=zipfian
+
+
+\# 是否使用 movie 数据
+movie=true
+
+\# movie 数据所在目录
+movie_path=path/to/movies_ycsb.txt
+
+\# 为 flase 时使用 movie 中的数据更新表
+sourcefromself=false
+
+\# 测试表字段数
+fieldcount=8
 ```
 
 ### 7. 加载数据

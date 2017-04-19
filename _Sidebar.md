@@ -2,6 +2,7 @@
 - Installations
   - [[Binary Installation]]
   - [[Compile From Source|Installation]]
+- [[YCSB test on MySQL on TerarkDB]]
 - [[Benchmark]]
   - [[YCSB on 9.1G Movie Data]]
 - [[FAQ]]
