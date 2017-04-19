@@ -81,7 +81,7 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 - `cgroups` limits the total memory to 8G
 - InnoDB's test uses `8.6G` memory since the OS uses about `0.6 GB`
 - RocksDB's `block_cache_size` is set to 2G
-- TerarkDB only needs `3.02G` memory, much lesser than 8G, so it will not be effected.
+- TerarkDB only needs `3.02G` memory, much lesser than 8G, so it will not be affected.
 - Read 95/99 percentile latency is under `uniform distributon`
 ![read_qps_8g](img/read_qps_8g.png)
 ![read_latency_8g](img/read_latency_8g.png)
@@ -90,7 +90,7 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 - Memory was limited to 4G
 - InnoDB needs 4.6G memory since system will cost about 0.6GB
 - RocksDB's `block_cache_size` was set to 1G
-- TerarkDB only needs 3.02G，which is lesser than 4G and will not be effected
+- TerarkDB only needs 3.02G，which is lesser than 4G and will not be affected
 - Reading 95/99 percentile latency is under `uniform distribution`
 ![read_qps_4g](img/read_qps_4g.png)
 ![read_latency_4g](img/read_latency_4g.png)
@@ -99,7 +99,7 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 - Memory was limited to 2G
 - InnoDB uses about 2.6GB memory in total including `0.6GB` of the system cost
 - RocksDB's `block_cache_size` is set to 500M
-- In this scenario, both RocksDB and InnoDB can't have enough memory, the bottom neck is disk IO and impacted the performance significantly. Since TerarkDB compressed data into about `2.5GB`, so its memory inefficient is not so serious.
+- In this scenario, both RocksDB and InnoDB can't have enough memory, the bottleneck is disk IO and impacted the performance significantly. Since TerarkDB compressed data into about `2.5GB`, so its memory inefficient is not so serious.
 - Reading 95/99 percentile latency is under `uniform distribution` for the test
 ![read_qps_2g](img/read_qps_2g.png)
 ![read_latency_2g](img/read_latency_2g.png)
