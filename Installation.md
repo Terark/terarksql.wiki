@@ -63,7 +63,7 @@ useradd -g mysql mysql
 ```
 
 #### 6.Set up my.cnf
-To enable RocksDB storage engine, you need to set at least the following parameters in my.cnf.
+To enable RocksDB storage engine, you need to set at least the following parameters in `/usr/local/mysql-on-terarkdb/my.cnf`.
 ```
 [mysqld]
 rocksdb
