@@ -97,11 +97,11 @@ recordcount=7911684
 
 # 请求操作数
 operationcount=10000000
+
 workload=com.yahoo.ycsb.workloads.CoreWorkload
 
 # 是否读写所有的字段
 readallfields=true
-
 writeallfields=true
 
 
