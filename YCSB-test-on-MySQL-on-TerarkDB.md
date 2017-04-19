@@ -127,7 +127,7 @@ movie=true
 # movie 数据所在目录
 movie_path=path/to/movies_ycsb.txt
 
-# 为 flase 时使用 movie 中的数据更新表
+# 为 false 时使用 movie 中的数据更新表
 sourcefromself=false
 
 # 测试表字段数
