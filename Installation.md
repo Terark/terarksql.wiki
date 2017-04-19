@@ -21,7 +21,7 @@ git submodule update
 ```
 
 #### 3. Get TerarkDB package
-[Download TerarkDB](https://terark.com/zh/download/terarkdb/latest) package and unpack:
+[Download TerarkDB package](https://terark.com/zh/download/terarkdb/latest) and unpack:
 (assume you downloaded `terark-zip-rocksdb-Linux-x86_64-g++-4.8-bmi2-0.tgz`)
 ```bash
 cd /download/dir # where terark-zip-rocksdb-Linux-x86_64-g++-4.8-bmi2-0.tgz lies in
