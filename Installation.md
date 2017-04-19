@@ -94,7 +94,8 @@ secure_file_priv=""
 #### 7. Initlize MySQL
 ```bash
 cd /usr/local/mysql-on-terarkdb
-sudo env LD_LIBRARY_PATH=path/to/terark-package/terark_zip_table/lib:$LD_LIBRARY_PATH \
+sudo env \
+  LD_LIBRARY_PATH=/path/to/terark-zip-rocksdb-package/lib:$LD_LIBRARY_PATH \
   scripts/mysql_install_db \
     --basedir=/usr/local/mysql-on-terarkdb \
     --datadir=/usr/local/mysql-on-terarkdb/data --user=mysql \
