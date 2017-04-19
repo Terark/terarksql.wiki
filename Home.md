@@ -29,17 +29,18 @@ As a storage engine of MySQL, RocksDB has already made a great improvement than 
 
 ## Notes
 ### MyRocks
-- MyRocks 基于 MySQL-5.6，同时也 Back port 了部分 MySQL-5.7 特有的功能
-- MyRocks 功能上相对原生 MySQL-5.6 有一些限制：[MyRocks-limitations](https://github.com/facebook/mysql-5.6/wiki/MyRocks-limitations)
+- MyRocks is based on MySQL-5.6 and backported some new features in MySQL-5.7
+- MyRocks has some restrictions comparing to original MySQL-5.6: [MyRocks-limitations](https://github.com/facebook/mysql-5.6/wiki/MyRocks-limitations)
+
 ### TerarkDB
-- TerarkDB 的压缩速度低于官方 RocksDB（因为压缩过程中计算量更大）
-- TerarkDB 的顺序读相比**略低于**官方 RocksDB
-  - TerarkDB 的**顺序读**比 TerarkDB 自身的**随机读**无明显优势
-  - RocksDB/InnoDB 等传统存储引擎的**顺序读**比它们自身的**随机读**要快几百倍以上
+- TerarkDB has a slower compression speed than original RocksDB (Since it has heavier computing)
+- TerarkDB's sequential reading speed is **a little bit slower** than original RocksDB
+  - TerarkDB's sequential reading has no obvious advantage than random reading
+  - Traditional engines like RocksDB/InnoDB has a much better performance in sequential reading comparing to random reading.
 
 These workloads are not recommended:
-- 综合写操作占比过大（例如 30% 以上）
-- OLAP（需要大量顺序扫表）
+- Heavy writing (e.g. 30% writing in total)
+- OLAP ( which normally requires a lot of sequential reading)
 
 ## Contact US
 - contact@terark.com
