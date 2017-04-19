@@ -4,9 +4,9 @@ Install deps
 ```bash
 sudo apt-get update
 sudo apt-get install g++ cmake libbz2-dev libaio-dev bison \
-zlib1g-dev libsnappy-dev 
+                     zlib1g-dev libsnappy-dev 
 sudo apt-get install libgflags-dev libreadline6-dev libncurses5-dev \
-libssl-dev liblz4-dev gdb git
+                     libssl-dev liblz4-dev gdb git
 ```
 
 #### 2. Clone the project and submodules
@@ -40,10 +40,10 @@ to export WITH_TERARKDB to enviroment variables in order to add terark library w
 mkdir build
 cd build
 cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system \
--DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=0 \
--DENABLED_LOCAL_INFILE=1 -DENABLE_DTRACE=0 \
--DCMAKE_CXX_FLAGS="-march=native" \
--DCMAKE_INSTALL_PREFIX=/usr/local/mysql-on-terarkdb
+         -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=0 \
+         -DENABLED_LOCAL_INFILE=1 -DENABLE_DTRACE=0 \
+         -DCMAKE_CXX_FLAGS="-march=native" \
+         -DCMAKE_INSTALL_PREFIX=/usr/local/mysql-on-terarkdb
 make
 sudo make install
 ```
@@ -81,7 +81,7 @@ collation-server=latin1_bin
 user = mysql
 bind-address = 0.0.0.0
 
-back_log=600
+back_log = 600
 max_connections = 6000
 
 datadir = /usr/local/mysql-on-terarkdb/data
@@ -95,9 +95,10 @@ secure_file_priv=""
 ```bash
 cd /usr/local/mysql-on-terarkdb
 sudo env LD_LIBRARY_PATH=path/to/terark-package/terark_zip_table/lib:$LD_LIBRARY_PATH \
-  scripts/mysql_install_db --basedir=/usr/local/mysql-on-terarkdb \
-  --datadir=/usr/local/mysql-on-terarkdb/data --user=mysql \
-  --log-bin=/usr/local/mysql-on-terarkdb/data/terark-1-bin
+  scripts/mysql_install_db \
+    --basedir=/usr/local/mysql-on-terarkdb \
+    --datadir=/usr/local/mysql-on-terarkdb/data --user=mysql \
+    --log-bin=/usr/local/mysql-on-terarkdb/data/terark-1-bin
 ```
 
 #### 8. Add TerarkZipTable_localTempdir enviroment variables to enable TerarkZipTable
@@ -106,8 +107,8 @@ To enable Terark algorithms, you need to set the environment variables. Only `Te
 mkdir terark-tempdir
 sudo chown -R mysql:mysql terark-tempdir
 sudo env LD_LIBRARY_PATH=path/to/terark-package/terark_zip_table/lib:$LD_LIBRARY_PATH \
-TerarkZipTable_localTempDir=$PWD/terark-tempdir \
-support-files/mysql.server start
+         TerarkZipTable_localTempDir=$PWD/terark-tempdir \
+         support-files/mysql.server start
 ```
 More options can be found [here](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#33enable-terark-algorithms).
 
