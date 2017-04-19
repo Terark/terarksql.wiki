@@ -4,6 +4,9 @@
 
 ## Introduction
 
+**Warning: The current release is only for trial, it will expire in one month, do not use it in production. For production use, please contact us to get a commercial license.**
+
+
 MySQL on TerarkDB is a MySQL distribution that uses [TerarkDB](http://github.com/terark/terarkdb/wiki) as its storage engine, We integrated our TerarkDB into MySQL via `MyRocks`.
 
 - [MyRocks](https://github.com/facebook/mysql-5.6) is a MySQL distribution that developed by Facebook, based on `MySQL-5.6` and uses RocksDB as storage engine. It has better performance and less memory cost than original MySQL.
@@ -54,6 +57,10 @@ These workloads are not recommended:
 
 # 中文
 ## 产品介绍
+
+**Warning: 当前发布的版本是试用版，将会在一个月后过期，如果您希望在生产环境使用，请联系我们获得商业授权。**
+
+
 - [MyRocks](https://github.com/facebook/mysql-5.6) 是 Facebook 开发的基于 MySQL-5.6，使用 RocksDB 作为存储引擎的 MySQL发行版，占用空间更小、性能更高。
 - [TerarkDB](https://github.com/Terark/terarkdb) 是基于 Terark 可检索压缩专利技术的 RocksDB 发行版，完全兼容 RocksDB，为 MyRocks 提供更高效的压缩率和随机读性能。
 
