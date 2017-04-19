@@ -97,8 +97,9 @@ cd /usr/local/mysql-on-terarkdb
 sudo env \
   LD_LIBRARY_PATH=/path/to/terark-zip-rocksdb-package/lib:$LD_LIBRARY_PATH \
   scripts/mysql_install_db \
+    --user=mysql \
     --basedir=/usr/local/mysql-on-terarkdb \
-    --datadir=/usr/local/mysql-on-terarkdb/data --user=mysql \
+    --datadir=/usr/local/mysql-on-terarkdb/data \
     --log-bin=/usr/local/mysql-on-terarkdb/data/terark-1-bin
 ```
 
@@ -107,9 +108,10 @@ To enable Terark algorithms, you need to set the environment variables. Only `Te
 ```bash
 mkdir terark-tempdir
 sudo chown -R mysql:mysql terark-tempdir
-sudo env LD_LIBRARY_PATH=path/to/terark-package/terark_zip_table/lib:$LD_LIBRARY_PATH \
-         TerarkZipTable_localTempDir=$PWD/terark-tempdir \
-         support-files/mysql.server start
+sudo env \
+  LD_LIBRARY_PATH=/path/to/terark-zip-rocksdb-package/lib:$LD_LIBRARY_PATH \
+  TerarkZipTable_localTempDir=$PWD/terark-tempdir \
+  support-files/mysql.server start
 ```
 More options can be found [here](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#33enable-terark-algorithms).
 
