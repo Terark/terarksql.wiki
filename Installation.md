@@ -75,7 +75,7 @@ collation-server=latin1_bin #(or utf8_bin, binary)
 log-bin
 binlog-format=ROW
 ```
-and there a example of my.cnf:
+and there a example of `my.cnf`:
 ```
 [mysqld]
 rocksdb
