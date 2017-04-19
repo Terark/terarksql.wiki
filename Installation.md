@@ -1,5 +1,5 @@
 ### Installing on Ubuntu 16.04.2 LTS
-#### 1.Setting up prerequisites
+#### 1. Setting up prerequisites
 Install deps
 ```
 sudo apt-get update
@@ -9,7 +9,7 @@ sudo apt-get install libgflags-dev libreadline6-dev libncurses5-dev \
 libssl-dev liblz4-dev gdb git
 ```
 
-#### 2.Clone the project and submodules
+#### 2. Clone the project and submodules
 ```
 git clone https://github.com/Terark/mysql-on-terarkdb
 cd mysql-on-terarkdb
@@ -20,7 +20,7 @@ git submodule init
 git submodule update
 ```
 
-#### 3.Get TerarkDB package
+#### 3. Get TerarkDB package
 Download our package and unzip it, it will looks like:
 ```
 total 16
@@ -41,8 +41,8 @@ export PATH=path/to/terark-package/libdivsufsort:$PATH
 ```
 
 
-#### 4.Make and install
-```
+#### 4. Make and install
+```bash
 mkdir build
 cd build
 cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system \
@@ -54,7 +54,7 @@ make
 sudo make install
 ```
 
-#### 5.And mysql user and mysql group
+#### 5. And mysql user and mysql group
 Create mysql user and user group if there not exist in the os:
 
 ```
@@ -62,9 +62,9 @@ groupadd mysql
 useradd -g mysql mysql
 ```
 
-#### 6.Set up my.cnf
+#### 6. Set up my.cnf
 To enable RocksDB storage engine, you need to set at least the following parameters in `/usr/local/mysql-on-terarkdb/my.cnf`.
-```
+```ini
 [mysqld]
 rocksdb
 default-storage-engine=rocksdb
@@ -98,18 +98,18 @@ secure_file_priv=""
 ```
 
 
-#### 7.Initlize MySQL
-```
+#### 7. Initlize MySQL
+```bash
 cd /usr/local/mysql-on-terarkdb
 sudo env LD_LIBRARY_PATH=path/to/terark-package/terark_zip_table/lib:$LD_LIBRARY_PATH \
-scripts/mysql_install_db --basedir=/usr/local/mysql-on-terarkdb \
---datadir=/usr/local/mysql-on-terarkdb/data --user=mysql \
---log-bin=/usr/local/mysql-on-terarkdb/data/terark-1-bin
+  scripts/mysql_install_db --basedir=/usr/local/mysql-on-terarkdb \
+  --datadir=/usr/local/mysql-on-terarkdb/data --user=mysql \
+  --log-bin=/usr/local/mysql-on-terarkdb/data/terark-1-bin
 ```
 
-#### 8.Add TerarkZipTable_localTempdir enviroment variables to enable TerarkZipTable
+#### 8. Add TerarkZipTable_localTempdir enviroment variables to enable TerarkZipTable
 To enable Terark algorithms, you need to set the environment variables. Only `TerarkZipTable_localTempDir` are required, the rest of them could be left as default, it shall works good in most cases:
-```
+```bash
 mkdir terark-tempdir
 sudo chown -R mysql:mysql terark-tempdir
 sudo env LD_LIBRARY_PATH=path/to/terark-package/terark_zip_table/lib:$LD_LIBRARY_PATH \
@@ -118,8 +118,8 @@ support-files/mysql.server start
 ```
 More options can be found [here](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#33enable-terark-algorithms).
 
-#### 9.Check whether TerarkDB works
-```
+#### 9. Check whether TerarkDB works
+```bash
 mysql -uroot -h0.0.0.0
 select * from information_schema.ROCKSDB_CF_OPTIONS where OPTION_TYPE='TABLE_FACTORY_NAME';
 ```
@@ -135,7 +135,7 @@ If the output is:
 it means TerarkDB works.
 
 And you can run
-```
+```sql
 select * from information_schema.ROCKSDB_TF_OPTIONS;
 ```
 in mysql client commandline to check the TerarkZipTable options you set before.
