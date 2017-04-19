@@ -21,18 +21,15 @@ git submodule update
 ```
 
 #### 3. Get TerarkDB package
-Download our package and unzip it, it will looks like:
-```
-total 16
-drwxrwxr-x 4 terark terark 4096 3月   8 10:03 ./
-drwxrwxr-x 6 terark terark 4096 3月   8 09:46 ../
-drwxrwxr-x 2 terark terark 4096 3月   8 09:48 libdivsufsort/
-drwxrwxr-x 2 terark terark 4096 3月   8 10:03 terark-zip-rocksdb/
-```
-Then run 
+[Download TerarkDB](https://terark.com/zh/download/terarkdb/latest) package and unpack:
+(assume you downloaded `terark-zip-rocksdb-Linux-x86_64-g++-4.8-bmi2-0.tgz`)
 ```bash
-export WITH_TERARKDB=path/to/terark-package/terark_zip_table
+cd /download/dir # where terark-zip-rocksdb-Linux-x86_64-g++-4.8-bmi2-0.tgz lies in
+tar xzf terark-zip-rocksdb-Linux-x86_64-g++-4.8-bmi2-0.tgz
+export WITH_TERARKDB=/download/dir/terark-zip-rocksdb-Linux-x86_64-g++-4.8-bmi2-0
 ```
+**TODO: now downloaded `terark-zip-rocksdb` is not needed during compiling MyRocks**
+
 to export WITH_TERARKDB to enviroment variables in order to add terark library when compile.
 
 #### 4. Make and install
