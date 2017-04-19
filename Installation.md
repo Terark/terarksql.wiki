@@ -67,7 +67,7 @@ log-bin
 binlog-format=ROW
 ```
 and there a example of `my.cnf`:
-```
+```ini
 [mysqld]
 rocksdb
 default-storage-engine=rocksdb
