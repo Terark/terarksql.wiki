@@ -14,7 +14,7 @@
   - 5.4. Data Much Larger than Memory (Memory 2GB)
 
 ### 1. Introduction
-[MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb) is a MySQL distribution that uses TerarkDB as its storage engine. We integrate TerarkDB into MySQL via [MyRocks](https://github.com/facebook/mysql-5.6), which is a modification of MySQL that uses RocksDB as its storage engine, powered by facebook.
+[MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb) is a MySQL distribution that using [TerarkDB](https://github.com/Terark/terarkdb) as its storage engine. We integrate [TerarkDB](https://github.com/Terark/terarkdb) into MySQL via [MyRocks](https://github.com/facebook/mysql-5.6), which is a modification of MySQL that uses [RocksDB](https://github.com/facebook/rocksdb) as its storage engine, powered by facebook.
 
 ### 2. Test Method
 - Test Tools
