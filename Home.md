@@ -4,7 +4,7 @@
 
 ## Introduction
 
-**Warning: The current release is only for trial, it will expire in one month, do not use it in production. For production use, please contact us to get a commercial license.**
+**Warning: Without a license, `libterark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please contact us to get a commercial license.**
 
 
 MySQL on TerarkDB is a MySQL distribution that uses [TerarkDB](http://github.com/terark/terarkdb/wiki) as its storage engine, We integrated our TerarkDB into MySQL via `MyRocks`.
