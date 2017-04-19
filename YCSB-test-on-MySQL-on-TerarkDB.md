@@ -68,8 +68,13 @@ mvn clean package
 解压编译生成的可执行文件
 ```
 cd jdbc/target
+<<<<<<< HEAD
 tar -zxvf ycsb-jdbc-binding-0.10.0-SNAPSHOT.tar.gz
 cd ycsb-jdbc-binding-0.10.0-SNAPSHOT
+=======
+tar -zxvf jdbc-binding-0.10.0-SNAPSHOT.tar.gz
+cd jdbc-binding-0.10.0-SNAPSHOT
+>>>>>>> 1fd657dfb1fd0b1ccf1fa1b2b5753b3eccfcd908
 ```
 ### 5. 下载 mysql-connector-java-x.x.xx-bin.jar
 下载 [mysql-connector-java-x.x.xx-bin.jar](https://dev.mysql.com/downloads/connector/j/5.1.html)，并置于 `lib/` 下
