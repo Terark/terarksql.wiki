@@ -27,15 +27,15 @@
   - About 1KB per record
 - Storage Engines
   - MySQL + InnoDB (InnoDB for short)
-  - [MySQL on RocksDB](https://github.com/facebook/mysql-5.6)，uses RocksDB as storage engine（aka. MyRocks）, RocksDB for short
-  - [MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb)，uses TerarkDB as storage engine (TerarkDB for short)
+  - [MySQL on RocksDB](https://github.com/facebook/mysql-5.6)，using [RocksDB](https://github.com/facebook/rocksdb) as storage engine（aka. MyRocks）, RocksDB for short
+  - [MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb)，using [TerarkDB](https://github.com/Terark/terarkdb) as storage engine (TerarkDB for short)
 - All reading tests are using `uniform distribution` and `zipf distributon`
 - We've caculated 95/99 percentile latency for all reading tests
 
 #### 2.1. Envrionment
 
 - CPU: Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz x2 （16 cores in total with 32 threads）
-- Memory: DDR4 16G @ 1866 MHz x4 （共64G）
+- Memory: DDR4 16G @ 1866 MHz x4 （total 64G）
 - SSD: INTEL 730 IOPS 89000
 - OS: CentOS 7
 
@@ -124,9 +124,9 @@ All reading tests are using **uniform distribution** and **zipf distribution**
   - 5.4.数据远大于内存（内存 2GB）
 
 ### 1.前言
-[MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb) 是使用我们替换了 SST (Static Sorted Table) 后的 RocksDB 作为存储引擎的 MySQL。
+[MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb) 是使用 [TerarkDB](https://github.com/Terark/terarkdb)(替换了 SSTable 的 RocksDB) 作为存储引擎的 MySQL。
 
-[MyRocks](https://github.com/facebook/mysql-5.6) 是使用了 [RocksDB](https://github.com/facebook/rocksdb) 作为存储引擎的 MySQL，我们是通过 MyRocks 将 TerarkDB 集成进入 MySQL的。
+[MyRocks](https://github.com/facebook/mysql-5.6) 是使用了 [RocksDB](https://github.com/facebook/rocksdb) 作为存储引擎的 MySQL，我们通过 MyRocks 将 TerarkDB 集成进入 MySQL。
 
 ### 2.测试方式
 - 测试工具
