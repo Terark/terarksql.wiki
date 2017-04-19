@@ -55,7 +55,7 @@ create table usertable(YCSB_KEY varchar(255) primary key, productproductId varch
 
 使用以下命令处理下载下来的 movie.txt，将列名中的 / 去掉：
 ```
-sed 's,^\(\w*\)/,\1,' movie.txt > movie_ycsb.txt
+sed 's,^\(\w*\)/,\1,' movies.txt > movies_ycsb.txt
 ```
 
 ### 4. 获取并编译 Terark 修改版的 YCSB
@@ -67,9 +67,9 @@ mvn clean package
 
 解压编译生成的可执行文件
 ```
-cd jdbc target
-jar -xvf jdbc-binding-0.10.0-SNAPSHOT.jar
-cd jdbc-binding-0.10.0-SNAPSHOT
+cd jdbc/target
+tar -zxvf ycsb-jdbc-binding-0.10.0-SNAPSHOT.tar.gz
+cd ycsb-jdbc-binding-0.10.0-SNAPSHOT
 ```
 ### 5. 下载 mysql-connector-java-x.x.xx-bin.jar
 下载 [mysql-connector-java-x.x.xx-bin.jar](https://dev.mysql.com/downloads/connector/j/5.1.html)，并置于 `lib/` 下
@@ -83,7 +83,7 @@ db.user=root # 测试所使用用户
 db.passwd= # 用户对应密码（无则留空）
 ```
 
-编辑 conf/workloadc 配置测试信息
+编辑 workloads/workloadc 配置测试信息
 ```
 recordcount=7911684 # 插入记录总数
 operationcount=10000 # 请求操作数
@@ -100,14 +100,14 @@ insertproportion=0 # 插入操作比例
 requestdistribution=zipfian # request 阶段时请求分布（uniform/zipfian）
 
 movie=true # 是否使用 movie 数据
-movie_path=path/to/movie_ycsb.txt # movie 数据所在目录
+movie_path=path/to/movies_ycsb.txt # movie 数据所在目录
 sourcefromself=false # 为 false 时使用 movie 中的数据更新表
 fieldcount=8 # 测试表字段数
 ```
 
 ### 7. 加载数据
 ```
-bin/ycsb load jdbc -P workloads/worloadc -P conf/dbproperties -threads 16 > movie_load_thread_16.txt
+bin/ycsb load jdbc -P workloads/workloadc -P conf/db.properties -threads 16 > movies_load_thread_16.txt
 ```
 `-threads 16` 指定线程数为 16
 
