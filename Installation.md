@@ -1,7 +1,7 @@
 ### Installing on Ubuntu 16.04.2 LTS
 #### 1. Setting up prerequisites
 Install deps
-```
+```bash
 sudo apt-get update
 sudo apt-get install g++ cmake libbz2-dev libaio-dev bison \
 zlib1g-dev libsnappy-dev 
@@ -10,7 +10,7 @@ libssl-dev liblz4-dev gdb git
 ```
 
 #### 2. Clone the project and submodules
-```
+```bash
 git clone https://github.com/Terark/mysql-on-terarkdb
 cd mysql-on-terarkdb
 git submodule init
@@ -30,16 +30,10 @@ drwxrwxr-x 2 terark terark 4096 3月   8 09:48 libdivsufsort/
 drwxrwxr-x 2 terark terark 4096 3月   8 10:03 terark-zip-rocksdb/
 ```
 Then run 
-```
+```bash
 export WITH_TERARKDB=path/to/terark-package/terark_zip_table
 ```
-to export WITH_TERARKDB to enviroment variables in order to add terark library when compile. 
-
-Add libdivsufsort to PATH:
-```
-export PATH=path/to/terark-package/libdivsufsort:$PATH
-```
-
+to export WITH_TERARKDB to enviroment variables in order to add terark library when compile.
 
 #### 4. Make and install
 ```bash
@@ -57,7 +51,7 @@ sudo make install
 #### 5. And mysql user and mysql group
 Create mysql user and user group if there not exist in the os:
 
-```
+```bash
 groupadd mysql
 useradd -g mysql mysql
 ```
@@ -96,7 +90,6 @@ log-bin = /usr/local/mysql-on-terarkdb/data/mysql
 binlog-format=ROW
 secure_file_priv=""
 ```
-
 
 #### 7. Initlize MySQL
 ```bash
