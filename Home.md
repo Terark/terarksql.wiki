@@ -1,6 +1,6 @@
 # MySQL on TerarkDB
 
-[[中文 | Home_CN]]
+[[中文 | 首页]]
 
 ## Introduction
 
