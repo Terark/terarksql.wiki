@@ -89,7 +89,7 @@ TerarkDB 完全兼容 RocksDB，所以 [MySQL on TerarkDB](https://github.com/Te
 - TerarkDB 的压缩速度低于官方 RocksDB（因为压缩过程中计算量更大）
 - TerarkDB 的顺序读相比**略低于**官方 RocksDB
   - TerarkDB 的**顺序读**比 TerarkDB 自身的**随机读**无明显优势
-  - RocksDB/InnoDB 等传统存储引擎的**顺序读**比它们自身的**随机读**要快几百倍以上
+  - RocksDB/InnoDB 等传统存储引擎的**顺序读**比它们自身的**随机读**要快几百倍，甚至几千倍以上
 
 不推荐以下工作负载
 - 综合写操作占比过大（例如 30% 以上）
