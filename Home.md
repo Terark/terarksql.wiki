@@ -75,7 +75,7 @@ TerarkDB 完全兼容 RocksDB，所以 [MySQL on TerarkDB](https://github.com/Te
 
 - TerarkDB 的存储压缩率 **远高于** 官方 RocksDB
   - 即使单比较磁盘文件，TerarkDB 的压缩率也远高于官方 RocksDB
-  - 进一步比较内存占用，TerarkDB 的对比优势更加明显：可检索压缩、解决双缓存问题（传统块压缩无法解决）
+  - 进一步比较内存占用，TerarkDB 的对比优势更加明显：可检索压缩解决了双缓存问题（传统块压缩无法解决）
   - 相比传统存储引擎，使用相同的内存，TerarkDB 可以装入所有数据，而其它存储引擎只能装入一小部分数据
 - TerarkDB 的随机读性能 **远高于** 官方 RocksDB
   - TerarkDB 的可检索压缩专利技术，直接在压缩的数据上执行搜索，无需预先解压（传统块压缩需要先解压数据块）
