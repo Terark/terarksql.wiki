@@ -38,9 +38,35 @@ rocksdb_compaction_sequential_deletes_window=200000
 
 # read free replication
 
-rocksdb_default_cf_options=write_buffer_size=1g;target_file_size_base=1g;max_bytes_for_level_base=512m;level0_file_num_compaction_trigger=4;level0_slowdown_writes_trigger=10;level0_stop_writes_trigger=15;max_write_buffer_number=4;compression_per_level=kNoCompression:kNoCompression:kNoCompression:kLZ4Compression:kLZ4Compression:kLZ4Compression;bottommost_compression=kZlibCompression;compression_opts=-14:1:0;block_based_table_factory={cache_index_and_filter_blocks=1;filter_policy=bloomfilter:10:false;whole_key_filtering=0};level_compaction_dynamic_level_bytes=true;optimize_filters_for_hits=true;memtable_prefix_bloom_size_ratio=0.05;prefix_extractor=capped:12
+rocksdb_default_cf_options= \
+    write_buffer_size=1g; \
+    target_file_size_base=1g; \
+    max_bytes_for_level_base=512m; \
+    level0_file_num_compaction_trigger=4; \
+    level0_slowdown_writes_trigger=10; \
+    level0_stop_writes_trigger=15; \
+    max_write_buffer_number=4; \
+    compression_per_level=kNoCompression \
+                         :kNoCompression \
+                         :kNoCompression \
+                         :kLZ4Compression \
+                         :kLZ4Compression \
+                         :kLZ4Compression; \
+    bottommost_compression=kZlibCompression; \
+    compression_opts=-14:1:0; \
+    block_based_table_factory={ \
+        cache_index_and_filter_blocks=1; \
+        filter_policy=bloomfilter:10:false; \
+        whole_key_filtering=0 \
+        }; \
+    level_compaction_dynamic_level_bytes=true; \
+    optimize_filters_for_hits=true; \
+    memtable_prefix_bloom_size_ratio=0.05; \
+    prefix_extractor=capped:12
 
-rocksdb_override_cf_options=cf_link_pk={prefix_extractor=capped:20};rev:cf_link_id1_type={prefix_extractor=capped:20}
+rocksdb_override_cf_options= \
+    cf_link_pk={prefix_extractor=capped:20}; \
+    rev:cf_link_id1_type={prefix_extractor=capped:20}
 ```
 
 ### 2. 创建测试所需的数据库以及表
@@ -48,13 +74,23 @@ rocksdb_override_cf_options=cf_link_pk={prefix_extractor=capped:20};rev:cf_link_
 mysql -uroot -h127.0.0.1
 create database ycsb;
 use ycsb;
-create table usertable(YCSB_KEY varchar(255) primary key, productproductId varchar(255), reviewuserId varchar(255), reviewprofileName varchar(255), reviewhelpfulness varchar(255), reviewscore varchar(255), reviewtime varchar(255), reviewsummary text, reviewtext text);
+create table usertable( \
+    YCSB_KEY varchar(255) primary key, \
+    productproductId varchar(255), \
+    reviewuserId varchar(255), \
+    reviewprofileName varchar(255), \
+    reviewhelpfulness varchar(255), \
+    reviewscore varchar(255), \
+    reviewtime varchar(255), \
+    reviewsummary text, \
+    reviewtext text \
+    );
 ```
 
 ### 3. 下载、处理测试所需数据
-我们测试使用的是 [Amazon movie data](https://snap.stanford.edu/data/web-Movies.html)，下载存为 movie.txt
+我们测试使用的是 [Amazon movie data](https://snap.stanford.edu/data/web-Movies.html)，下载存为 movies.txt
 
-使用以下命令处理下载下来的 movie.txt，将列名中的 / 去掉：
+使用以下命令处理下载下来的 movies.txt，将列名中的 / 去掉：
 ```
 sed 's,^\(\w*\)/,\1,' movies.txt > movies_ycsb.txt
 ```
@@ -137,11 +173,19 @@ fieldcount=8
 
 ### 7. 加载数据
 ```
-bin/ycsb load jdbc -P workloads/workloadc -P conf/db.properties -threads 16 > movies_load_thread_16.txt
+bin/ycsb load jdbc \
+        -P workloads/workloadc \
+        -P conf/db.properties \
+        -threads 16 \
+    > movies_load_thread_16.txt
 ```
 `-threads 16` 指定线程数为 16
 
 ### 8. 进行测试
 ```
-bin/ycsb run jdbc -s -P workloads/workloadc -P conf/db.properties -threads 16 > workloadc_read_thread_16.txt
+bin/ycsb run jdbc -s \
+        -P workloads/workloadc \
+        -P conf/db.properties \
+        -threads 16 \
+    > workloadc_read_thread_16.txt
 ```
