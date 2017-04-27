@@ -70,7 +70,7 @@ rocksdb_override_cf_options= \
 ```
 
 ### 2. 创建测试所需的数据库以及表
-```
+```bash
 mysql -uroot -h127.0.0.1
 create database ycsb;
 use ycsb;
@@ -91,19 +91,23 @@ create table usertable( \
 我们测试使用的是 [Amazon movie data](https://snap.stanford.edu/data/web-Movies.html)，下载存为 movies.txt
 
 使用以下命令处理下载下来的 movies.txt，将列名中的 / 去掉：
+<<<<<<< HEAD
 ```
+=======
+```bash
+>>>>>>> 725590f064be1857f2bd52abfd97f6eed803385b
 sed 's,^\(\w*\)/,\1,' movies.txt > movies_ycsb.txt
 ```
 
 ### 4. 获取并编译 Terark 修改版的 YCSB
-```
+```bash
 git clone git@github.com:Terark/YCSB.git
 cd YCSB
 mvn clean package
 ```
 
 解压编译生成的可执行文件
-```
+```bash
 cd jdbc/target
 tar -zxvf ycsb-jdbc-binding-0.10.0-SNAPSHOT.tar.gz
 cd ycsb-jdbc-binding-0.10.0-SNAPSHOT
@@ -172,20 +176,36 @@ fieldcount=8
 ```
 
 ### 7. 加载数据
+<<<<<<< HEAD
 ```
 bin/ycsb load jdbc \
         -P workloads/workloadc \
         -P conf/db.properties \
         -threads 16 \
+=======
+```bash
+bin/ycsb load jdbc \
+    -P workloads/workloadc \
+    -P conf/db.properties \
+    -threads 16 \
+>>>>>>> 725590f064be1857f2bd52abfd97f6eed803385b
     > movies_load_thread_16.txt
 ```
 `-threads 16` 指定线程数为 16
 
 ### 8. 进行测试
+<<<<<<< HEAD
 ```
 bin/ycsb run jdbc -s \
         -P workloads/workloadc \
         -P conf/db.properties \
         -threads 16 \
+=======
+```bash
+bin/ycsb run jdbc \
+    -s -P workloads/workloadc \
+    -P conf/db.properties \
+    -threads 16 \
+>>>>>>> 725590f064be1857f2bd52abfd97f6eed803385b
     > workloadc_read_thread_16.txt
 ```
