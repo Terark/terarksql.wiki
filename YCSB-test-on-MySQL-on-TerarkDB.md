@@ -91,11 +91,7 @@ create table usertable( \
 我们测试使用的是 [Amazon movie data](https://snap.stanford.edu/data/web-Movies.html)，下载存为 movies.txt
 
 使用以下命令处理下载下来的 movies.txt，将列名中的 / 去掉：
-<<<<<<< HEAD
-```
-=======
 ```bash
->>>>>>> 725590f064be1857f2bd52abfd97f6eed803385b
 sed 's,^\(\w*\)/,\1,' movies.txt > movies_ycsb.txt
 ```
 
@@ -176,36 +172,20 @@ fieldcount=8
 ```
 
 ### 7. 加载数据
-<<<<<<< HEAD
-```
-bin/ycsb load jdbc \
-        -P workloads/workloadc \
-        -P conf/db.properties \
-        -threads 16 \
-=======
 ```bash
 bin/ycsb load jdbc \
     -P workloads/workloadc \
     -P conf/db.properties \
     -threads 16 \
->>>>>>> 725590f064be1857f2bd52abfd97f6eed803385b
     > movies_load_thread_16.txt
 ```
 `-threads 16` 指定线程数为 16
 
 ### 8. 进行测试
-<<<<<<< HEAD
-```
-bin/ycsb run jdbc -s \
-        -P workloads/workloadc \
-        -P conf/db.properties \
-        -threads 16 \
-=======
 ```bash
 bin/ycsb run jdbc \
     -s -P workloads/workloadc \
     -P conf/db.properties \
     -threads 16 \
->>>>>>> 725590f064be1857f2bd52abfd97f6eed803385b
     > workloadc_read_thread_16.txt
 ```
