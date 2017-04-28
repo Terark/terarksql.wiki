@@ -112,7 +112,6 @@ workload=com.yahoo.ycsb.workloads.CoreWorkload
 readallfields=true
 writeallfields=true
 
-
 # 读操作比例
 readproportion=1
 
@@ -125,10 +124,8 @@ scanproportion=0
 # 插入操作比例
 insertproportion=0
 
-
 # request 阶段时请求分布（uniform/zipform）
 requestdistribution=zipfian
-
 
 # 是否使用 movie 数据
 movie=true
