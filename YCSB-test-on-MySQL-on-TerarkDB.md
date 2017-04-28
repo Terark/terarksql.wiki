@@ -48,16 +48,16 @@ mysql -uroot -h127.0.0.1
 create database ycsb;
 use ycsb;
 create table usertable(
-... YCSB_KEY varchar(255) primary key,
-... productproductId varchar(255),
-... reviewuserId varchar(255),
-... reviewprofileName varchar(255),
-... reviewhelpfulness varchar(255),
-... reviewscore varchar(255),
-... reviewtime varchar(255),
-... reviewsummary text,
-... reviewtext text
-... );
+  YCSB_KEY varchar(255) primary key,
+  productproductId varchar(255),
+  reviewuserId varchar(255),
+  reviewprofileName varchar(255),
+  reviewhelpfulness varchar(255),
+  reviewscore varchar(255),
+  reviewtime varchar(255),
+  reviewsummary text,
+  reviewtext text
+  );
 ```
 
 ### 3. 下载、处理测试所需数据
@@ -156,8 +156,8 @@ bin/ycsb load jdbc \
 
 ### 8. 进行测试
 ```bash
-bin/ycsb run jdbc \
-    -s -P workloads/workloadc \
+bin/ycsb run jdbc -s \
+    -P workloads/workloadc \
     -P conf/db.properties \
     -threads 16 \
     > workloadc_read_thread_16.txt
