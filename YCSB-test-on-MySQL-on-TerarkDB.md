@@ -48,16 +48,15 @@ mysql -uroot -h127.0.0.1
 create database ycsb;
 use ycsb;
 create table usertable(
-  YCSB_KEY varchar(255) primary key,
-  productproductId varchar(255),
-  reviewuserId varchar(255),
+  YCSB_KEY          varchar(255) primary key,
+  productproductId  varchar(255),
+  reviewuserId      varchar(255),
   reviewprofileName varchar(255),
   reviewhelpfulness varchar(255),
-  reviewscore varchar(255),
-  reviewtime varchar(255),
-  reviewsummary text,
-  reviewtext text
-  );
+  reviewscore       varchar(255),
+  reviewtime        varchar(255),
+  reviewsummary     text,
+  reviewtext        text);
 ```
 
 ### 3. 下载、处理测试所需数据
