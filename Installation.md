@@ -114,9 +114,9 @@ More options can be found [here](https://github.com/Terark/terarkdb/wiki/Try-Ter
 
 #### 9. Check whether TerarkDB works
 ```bash
-mysql -uroot -h0.0.0.0
-select * from information_schema.ROCKSDB_CF_OPTIONS
- where OPTION_TYPE='TABLE_FACTORY_NAME';
+mysql -uroot -h0.0.0.0 \
+"select * from information_schema.ROCKSDB_CF_OPTIONS
+  where OPTION_TYPE='TABLE_FACTORY_NAME';"
 ```
 If the output is:
 ```
