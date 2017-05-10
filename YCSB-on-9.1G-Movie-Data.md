@@ -42,16 +42,16 @@
 ### 3. Writing Performance
 
 - **Writing Speed**:
-![insert_ops](img/insert_ops.png)
+![Insert OPS](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/InsertOPS.svg)
+
 - **Writing  95/99 Percentile Latency**:
-![insert_latency](img/insert_latency.png)
+![Insert Latency](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Insert_Percentile_Latencyus.svg)
 
 ### 4. Compression Ratio
 Original dataset is about 9.1GB，8 million records，1KB for each record.
 
 - Disk Usage:
-
-![storage_size](img/storage_size.png)
+![Storage Size](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Data_Storage_SizeGB.svg)
 
 ### 5. Reading Performance
 
@@ -71,11 +71,11 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 - Physical memory is 64GB
 - RocksDB's `block_cache_size` was set to half of total memory(whici is its default behavior)
 - Reading 95/99 percentile latency was `uniform distributon`
-![read_qps_unlimied](img/read_qps_unlimied.png)
-![read_latency_unlimied](img/read_latency_unlimied.png)
+![Read QPS Unlimited](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/ReadQPS_Memory_Unlimited.svg)
+![Read Latency Unlimited](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Read_Percentile_Latencyus_Memory_Unlimited.svg)
 
 - Memory Usage
-![memory_usage](img/memory_usage.png)
+![Memory Usage](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Read_Memory_UsageGB.svg)
 
 #### 5.3. Data Smaller than Memory (Memory 8GB)
 - `cgroups` limits the total memory to 8G
@@ -83,8 +83,8 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 - RocksDB's `block_cache_size` is set to 2G
 - TerarkDB only needs `3.02G` memory, much lesser than 8G, so it will not be affected.
 - Read 95/99 percentile latency is under `uniform distributon`
-![read_qps_8g](img/read_qps_8g.png)
-![read_latency_8g](img/read_latency_8g.png)
+![Read QPS 8G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/ReadQPS_Memory_Limit_8G.svg)
+![Read Latency 8G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Read_Percentile_Latencyus_Memory_Limit_8G.svg)
 
 #### 5.4. Data Lager than Memory (Memory 4GB)
 - Memory was limited to 4G
@@ -92,8 +92,8 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 - RocksDB's `block_cache_size` was set to 1G
 - TerarkDB only needs 3.02G，which is lesser than 4G and will not be affected
 - Reading 95/99 percentile latency is under `uniform distribution`
-![read_qps_4g](img/read_qps_4g.png)
-![read_latency_4g](img/read_latency_4g.png)
+![Read QPS 4G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/ReadQPS_Memory_Limit_4G.svg)
+![Read Latency 4G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Read_Percentile_Latencyus_Memory_Limit_4G.svg)
 
 #### 5.5. Data Much Larger than Memory (Memory 2GB)
 - Memory was limited to 2G
@@ -101,8 +101,8 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 - RocksDB's `block_cache_size` is set to 500M
 - In this scenario, both RocksDB and InnoDB can't have enough memory, the bottleneck is disk IO and impacted the performance significantly. Since TerarkDB compressed data into about `2.5GB`, so its memory inefficient is not so serious.
 - Reading 95/99 percentile latency is under `uniform distribution` for the test
-![read_qps_2g](img/read_qps_2g.png)
-![read_latency_2g](img/read_latency_2g.png)
+![Read QPS 2G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/ReadQPS_Memory_Limit_2G.svg)
+![Read Latency 2G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Read_Percentile_Latencyus_Memory_Limit_2G.svg)
 
 
 <br/>
@@ -153,13 +153,15 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 
 ### 3.写性能
 - 以下为**写入速度**：
-![insert_ops](img/insert_ops.png)
+![Insert OPS](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/InsertOPS.svg)
+
 - 写 **95/99 分位**延迟：
-![insert_latency](img/insert_latency.png)
+![Insert Latency](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Insert_Percentile_Latencyus.svg)
+
 ### 4.压缩率
 原数据集约为 9.1GB，一共约 800万条数据，平均每条数据大约 1KB。
 - 磁盘空间占用如下：
-![storage_size](img/storage_size.png)
+![Storage Size](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Data_Storage_SizeGB.svg)
 
 ### 5.读性能
 
@@ -179,10 +181,10 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 - 此时不限制内存，系统内存为 64GB
 - RocksDB 的 `block_cache_size` 设为默认值(系统内存的一半)
 - 读 95/99 分位延迟数据为均匀分布测试结果
-![read_qps_unlimied](img/read_qps_unlimied.png)
-![read_latency_unlimied](img/read_latency_unlimied.png)
+![Read QPS Unlimited](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/ReadQPS_Memory_Unlimited.svg)
+![Read Latency Unlimited](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Read_Percentile_Latencyus_Memory_Unlimited.svg)
 - 如下为 64G内存下各引擎读测试的内存占用
-![memory_usage](img/memory_usage.png)
+![Memory Usage](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Read_Memory_UsageGB.svg)
 
 #### 5.3.数据略小于内存（内存 8GB）
 - 此时使用 cgroups 限制内存为 8G
@@ -190,8 +192,8 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 - RocksDB 的 `block_cache_size` 设置为 2G
 - TerarkDB 需要的内存只有 3.02G，远小于 8G，不影响性能
 - 读95/99分位延迟数据为均匀分布测试结果
-![read_qps_8g](img/read_qps_8g.png)
-![read_latency_8g](img/read_latency_8g.png)
+![Read QPS 8G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/ReadQPS_Memory_Limit_8G.svg)
+![Read Latency 8G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Read_Percentile_Latencyus_Memory_Limit_8G.svg)
 
 #### 5.4.数据略大于内存（内存 4GB）
 - 此时限制内存为 4G
@@ -199,8 +201,8 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 - RocksDB 的 `block_cache_size` 设置为 1G
 - TerarkDB 需要的内存只有 3.02G，小于 4G，不影响性能
 - 读95/99分位延迟数据为均匀分布测试结果
-![read_qps_4g](img/read_qps_4g.png)
-![read_latency_4g](img/read_latency_4g.png)
+![Read QPS 4G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/ReadQPS_Memory_Limit_4G.svg)
+![Read Latency 4G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Read_Percentile_Latencyus_Memory_Limit_4G.svg)
 
 #### 5.5.数据大于内存（内存 2GB）
 - 此时限制内存为 2G
@@ -208,5 +210,5 @@ All reading tests are using **uniform distribution** and **zipf distribution**
 - RocksDB 的 `block_cache_size` 设置为 500M
 - 此种情况下 RocksDB 和 InnoDB 都达不到需要的内存，瓶颈在于文件 IO，速度严重下降。 TerarkDB 因将数据压缩至 2.5G，和内存大小相差不大，仍然保持较好的性能
 - 读 95/99 分位延迟数据为均匀分布测试结果
-![read_qps_2g](img/read_qps_2g.png)
-![read_latency_2g](img/read_latency_2g.png)
+![Read QPS 2G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/ReadQPS_Memory_Limit_2G.svg)
+![Read Latency 2G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Read_Percentile_Latencyus_Memory_Limit_2G.svg)
