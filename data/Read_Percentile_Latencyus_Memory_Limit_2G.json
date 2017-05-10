@@ -1,0 +1,32 @@
+{
+	"ydata": [
+		{
+			"ydata": [
+				2335.0,
+				4511.0,
+				523.0
+			],
+			"label": "95th"
+		},
+		{
+			"ydata": [
+				3435.0,
+				18511.0,
+				669.0
+			],
+			"label": "99th"
+		}
+	],
+	"ylablel": "",
+	"figsize": [
+		12,
+		9
+	],
+	"xlabel": "",
+	"title": "Read Percentile Latency(us) Memory Limit 2G",
+	"xdata": [
+		"InnoDB",
+		"RocksDB",
+		"TerarkDB"
+	]
+}

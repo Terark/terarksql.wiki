@@ -1,0 +1,32 @@
+{
+	"xlabel": "",
+	"title": "Insert Percentile Latency(us)",
+	"ylablel": "",
+	"figsize": [
+		12,
+		9
+	],
+	"ydata": [
+		{
+			"ydata": [
+				24783.0,
+				2014.0,
+				1913.0
+			],
+			"label": "95th"
+		},
+		{
+			"ydata": [
+				37471.0,
+				4535.0,
+				2971.0
+			],
+			"label": "99th"
+		}
+	],
+	"xdata": [
+		"InnoDB",
+		"RocksDB",
+		"TerarkDB"
+	]
+}

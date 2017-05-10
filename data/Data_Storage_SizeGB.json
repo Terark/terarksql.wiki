@@ -1,0 +1,24 @@
+{
+	"title": "Data Storage Size(GB)",
+	"xlabel": "",
+	"ylablel": "",
+	"xdata": [
+		"InnoDB",
+		"RocksDB",
+		"TerarkDB"
+	],
+	"ydata": [
+		{
+			"label": "",
+			"ydata": [
+				16.0,
+				4.3,
+				2.5
+			]
+		}
+	],
+	"figsize": [
+		12,
+		9
+	]
+}

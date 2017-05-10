@@ -1,0 +1,32 @@
+{
+	"title": "Read Percentile Latency(us) Memory Limit 4G",
+	"xlabel": "",
+	"xdata": [
+		"InnoDB",
+		"RocksDB",
+		"TerarkDB"
+	],
+	"figsize": [
+		12,
+		9
+	],
+	"ylablel": "",
+	"ydata": [
+		{
+			"label": "95th",
+			"ydata": [
+				1803.0,
+				2263.0,
+				443.0
+			]
+		},
+		{
+			"label": "99th",
+			"ydata": [
+				2761.0,
+				3113.0,
+				534.0
+			]
+		}
+	]
+}

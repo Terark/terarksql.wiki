@@ -1,0 +1,24 @@
+{
+	"ylablel": "",
+	"xlabel": "",
+	"xdata": [
+		"InnoDB",
+		"RocksDB",
+		"TerarkDB"
+	],
+	"title": "Read Memory Usage(GB)",
+	"figsize": [
+		12,
+		9
+	],
+	"ydata": [
+		{
+			"label": "",
+			"ydata": [
+				13.62,
+				12.29,
+				3.02
+			]
+		}
+	]
+}

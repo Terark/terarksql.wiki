@@ -1,0 +1,32 @@
+{
+	"xdata": [
+		"InnoDB",
+		"RocksDB",
+		"TerarkDB"
+	],
+	"figsize": [
+		12,
+		9
+	],
+	"ylablel": "",
+	"title": "Read Percentile Latency(us) Memory Unlimited",
+	"ydata": [
+		{
+			"label": "95th",
+			"ydata": [
+				528.0,
+				452.0,
+				439.0
+			]
+		},
+		{
+			"label": "99th",
+			"ydata": [
+				639.0,
+				566.0,
+				530.0
+			]
+		}
+	],
+	"xlabel": ""
+}

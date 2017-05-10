@@ -1,0 +1,24 @@
+{
+	"ydata": [
+		{
+			"ydata": [
+				14582,
+				13793,
+				49213
+			],
+			"label": "Uniform"
+		}
+	],
+	"xlabel": "",
+	"title": "Read(QPS) Memory Limit 4G",
+	"figsize": [
+		12,
+		9
+	],
+	"xdata": [
+		"InnoDB",
+		"RocksDB",
+		"TerarkDB"
+	],
+	"ylablel": ""
+}

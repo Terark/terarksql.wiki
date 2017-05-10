@@ -1,0 +1,24 @@
+{
+	"figsize": [
+		12,
+		9
+	],
+	"ylablel": "",
+	"xdata": [
+		"InnoDB",
+		"RocksDB",
+		"TerarkDB"
+	],
+	"xlabel": "",
+	"ydata": [
+		{
+			"label": "",
+			"ydata": [
+				1788,
+				9992,
+				10376
+			]
+		}
+	],
+	"title": "Insert(OPS)"
+}

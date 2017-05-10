@@ -1,0 +1,24 @@
+{
+	"ylablel": "",
+	"figsize": [
+		12,
+		9
+	],
+	"ydata": [
+		{
+			"label": "Uniform",
+			"ydata": [
+				40349,
+				47873,
+				50469
+			]
+		}
+	],
+	"xlabel": "",
+	"xdata": [
+		"InnoDB",
+		"RocksDB",
+		"TerarkDB"
+	],
+	"title": "Read(QPS) Memory Unlimited"
+}

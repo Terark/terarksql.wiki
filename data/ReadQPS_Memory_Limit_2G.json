@@ -1,0 +1,24 @@
+{
+	"xdata": [
+		"InnoDB",
+		"RocksDB",
+		"TerarkDB"
+	],
+	"figsize": [
+		12,
+		9
+	],
+	"title": "Read(QPS) Memory Limit 2G",
+	"ylablel": "",
+	"ydata": [
+		{
+			"ydata": [
+				13041,
+				5906,
+				39830
+			],
+			"label": "Uniform"
+		}
+	],
+	"xlabel": ""
+}
