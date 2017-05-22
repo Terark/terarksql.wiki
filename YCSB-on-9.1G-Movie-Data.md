@@ -1,4 +1,4 @@
-[中文版](YCSB-on-9.1G-Movie-Data-zh_cn.md)
+[中文版](YCSB-on-9.1G-Movie-Data-zh_cn)
 
 ## English
 ### Table of Contents
