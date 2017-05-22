@@ -43,7 +43,7 @@ rocksdb_override_cf_options=cf_link_pk={prefix_extractor=capped:20};rev:cf_link_
 ```
 
 ### 2. 创建测试所需的数据库以及表
-```bash
+```sql
 mysql -uroot -h127.0.0.1
 create database ycsb;
 use ycsb;
