@@ -26,6 +26,8 @@ binlog-format=ROW
 
 Here's a full example of `my.cnf`:
 
+Don't forget to change the `datadir` and `log-bin` to your prefer location.
+
 ```
 [mysqld]
 rocksdb
@@ -40,8 +42,8 @@ bind-address = 0.0.0.0
 back_log=600
 max_connections = 6000
 
-datadir = /usr/local/mysql-on-terarkdb/data  # change this to your prefer location
-log-bin = /usr/local/mysql-on-terarkdb/data/mysql # change this to your prefer location
+datadir = /usr/local/mysql-on-terarkdb/data
+log-bin = /usr/local/mysql-on-terarkdb/data/mysql
 
 binlog-format=ROW
 secure_file_priv=""
