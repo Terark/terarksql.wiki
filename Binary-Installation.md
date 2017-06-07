@@ -40,8 +40,8 @@ bind-address = 0.0.0.0
 back_log=600
 max_connections = 6000
 
-datadir = /usr/local/mysql-on-terarkdb/data
-log-bin = /usr/local/mysql-on-terarkdb/data/mysql
+datadir = /usr/local/mysql-on-terarkdb/data  # change this to your prefer location
+log-bin = /usr/local/mysql-on-terarkdb/data/mysql # change this to your prefer location
 
 binlog-format=ROW
 secure_file_priv=""
