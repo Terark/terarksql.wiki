@@ -23,10 +23,10 @@ As a storage engine of MySQL, RocksDB has already made a great improvement than 
   - Comparing to the traditional storage engine, TerarkDB can handle more data under the same memory while others can only take a little part of the data.
 - TerarkDB has a **MUCH FASTER** random read performance than original RocksDB
   - TerarkDB can search on compressed dataset without decompression while block compression needs decompression before reading.
-  - Random reading improved 200X than original RocksDB at engine level, 10X at MySQL layer since MySQL has other performance bottleneck.
+  - Random reading improved 200X than original RocksDB at the engine level, 10X at MySQL layer since MySQL has other performance bottlenecks.
 
 ## Try MySQL on TerarkDB
-- [[Binary Installation]]
+- [[Docker Installation]]
 - [[Build from Source|Installation]]
 
 
