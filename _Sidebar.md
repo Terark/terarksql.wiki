@@ -1,6 +1,6 @@
 - [[Home]]
 - Installations
-  - [[Binary Installation]]
+  - [[Docker Installation]]
   - [[Compile From Source|Installation]]
 - [[How to run with YCSB]]
 - [[Benchmark]]
