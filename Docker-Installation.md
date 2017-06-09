@@ -24,7 +24,7 @@ docker build -t terark/mysql .
 
 Then wait for a moment, it will create an image named `terark/mysql`.
 
-### 2. Run a container
+### 2. Create and run docker container
 
 ```
 docker run -it terark/mysql /bin/bash
