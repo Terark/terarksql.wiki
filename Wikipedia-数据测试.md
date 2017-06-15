@@ -15,4 +15,6 @@ java -jar mwdumper.jar --format=sql:1.25 pages_full.xml.bz2 | mysql -u <username
 
 ### 其他数据库
 
-   java -jar mwdumper.jar --format=sql:1.25 pages_full.xml.bz2 | 执行数据库命令
+```
+java -jar mwdumper.jar --format=sql:1.25 pages_full.xml.bz2 | 执行数据库命令
+```
