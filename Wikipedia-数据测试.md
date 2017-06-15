@@ -7,6 +7,12 @@
 
 
 ## 导入数据
+### MySQL 数据库
 
-` java -jar mwdumper.jar --format=sql:1.25 pages_full.xml.bz2 |`
-    `mysql -u <username> -p <databasename>`
+```
+java -jar mwdumper.jar --format=sql:1.25 pages_full.xml.bz2 | mysql -u <username> -p <databasename>
+```
+
+### 其他数据库
+
+   java -jar mwdumper.jar --format=sql:1.25 pages_full.xml.bz2 | 执行数据库命令
