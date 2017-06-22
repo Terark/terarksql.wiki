@@ -1,3 +1,5 @@
+[[中文 | 常见问题]]
+
 # MySQL on TerarkDB FAQ
 
 ## What is the best workload for MySQL on TerarkDB?
