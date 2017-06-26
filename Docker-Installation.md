@@ -6,7 +6,7 @@ You can download `Dockerfile` directly from here:
 
 [https://github.com/Terark/docker-images/blob/master/terark_mysql/Dockerfile](https://github.com/Terark/docker-images/blob/master/terark_mysql/Dockerfile)
 
-**Note: If you CPU supports `BMI2`, you can uncomment some lines in the Dockerfile for performance, please refer to the Dockerfile for more detail **
+**Note: If you CPU supports `BMI2`, you can uncomment some lines in the Dockerfile for performance, please refer to the Dockerfile for more detail.**
 
 Then place this file into a directory, e.g. `terark_mysql`:
 
