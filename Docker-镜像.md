@@ -8,7 +8,7 @@
 
 [https://github.com/Terark/docker-images/blob/master/terark_mysql/Dockerfile](https://github.com/Terark/docker-images/blob/master/terark_mysql/Dockerfile)
 
-**Note: 如果您的 CPU 支持 BMI2，你可以按照`Dockerfile`中的说明选择下载支持　bmi2 的版本，默认是非　bmi2 版本　**
+**Note: 如果您的 CPU 支持 BMI2，你可以按照`Dockerfile`中的说明选择下载支持　bmi2 的版本，默认是非　bmi2 版本**
 
 
 然后把 Dockerfile 文件放在任意目录下, 如 `terark_mysql`:
