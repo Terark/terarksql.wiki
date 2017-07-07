@@ -35,7 +35,7 @@
 #### 2.1. Envrionment
 
 - CPU: Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz x2 （16 cores in total with 32 threads）
-- Memory: DDR4 16G @ 2133 MHz x4 （total 64G）
+- Memory: DDR4 16G @ 1866 MHz x4 （total 64G）
 - SSD: INTEL 730 IOPS 89000
 - OS: CentOS 7
 
