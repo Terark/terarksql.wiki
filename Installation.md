@@ -93,11 +93,7 @@ secure_file_priv=""
 cd /usr/local/mysql-on-terarkdb
 sudo env \
   LD_LIBRARY_PATH=/path/to/terark-zip-rocksdb-package/lib:$LD_LIBRARY_PATH \
-  scripts/mysql_install_db \
-    --user=mysql \
-    --basedir=/usr/local/mysql-on-terarkdb \
-    --datadir=/usr/local/mysql-on-terarkdb/data \
-    --log-bin=/usr/local/mysql-on-terarkdb/data/terark-1-bin
+  scripts/mysql_install_db --defaults-file=path/to/my.cnf
 ```
 
 #### 8. Add TerarkZipTable_localTempdir enviroment variables to enable TerarkZipTable
