@@ -36,7 +36,7 @@ Then you will enter the container's shell, our program is located at `/home/mysq
 
 ```
 # Start MySQL
-cd /home/mysql-on-terarkdb-5.4-bmi2-1
+cd /home/mysql-on-terarkdb-4.8-bmi2-0
 ./start.sh
 
 # Enter mysql client shell
