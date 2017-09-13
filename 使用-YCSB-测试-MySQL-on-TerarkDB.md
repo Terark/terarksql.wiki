@@ -38,7 +38,10 @@ wikipeida 数据较大，导入需要较长时间，可以以 nohup 方式启动
 
 ### 4. 开始测试
 
-前下载的 ycsb-mysql-on-terarkdb-test.tar.gz 中已经包含了编译好的修改版 YCSB 测试程序。
+前下载的 ycsb-mysql-on-terarkdb-test.tar.gz 中已经包含了编译好的修改版 YCSB 测试程序：
+```bash
+cd ycsb-mysql-on-terarkdb-test/ycsb-jdbc-binding-0.13.0-SNAPSHOT
+```
 
 该测试程序亦可通过[源码](https://github.com/Terark/YCSB/tree/dev)直接编译：
 ```bash
@@ -68,8 +71,7 @@ workload：指定我们定制的 workload：MySQLReadByKeyFromFileWorkload
 keyfile：key 文件的路径
 fieldnames：测试表中所有字段名，每一个使用“,”分割。
 writerate：读写比例
-mongodb.upsert=true：在混合测试中会把随机读出的数据插入到一个临时表中，而可能会导致主键冲突，将 upsert 设为 true 以使用 REPLACE INTO 语法
-
+mysql.upsert=true：在混合测试中会把随机读出的数据插入到一个临时表中，而可能会导致主键冲突，将 upsert 设为 true 以使用 REPLACE INTO 语法
 ```
 
 #### 4.2. 获取随机读取所使用 key 文件
@@ -80,6 +82,7 @@ mongodb.upsert=true：在混合测试中会把随机读出的数据插入到一�
 mysql -uroot -h127.0.0.1
 use my_wiki
 select old_id from text into outfile "/path/to/wikipedia_text_old_ids.txt";
+shuf /path/to/wikipedia_text_old_ids.txt > /path/to/wikipedia_text_old_ids_shuf.txt
 ```
 
 #### 4.3. 随机读测试
@@ -88,52 +91,71 @@ select old_id from text into outfile "/path/to/wikipedia_text_old_ids.txt";
 ```
 # wikipedia_read.conf
 workload=com.yahoo.ycsb.workloads.MySQLReadByKeyFromFileWorkload
- 
-operationcount=64000
- 
+
+# 总操作数，自由定义
+operationcount=64000000
+
+# 进行压测的数据表
 table=text
+# 表的字段
 fieldnames=old_id,old_text,old_flags
+# 表的主键
 primarykey=old_id
- 
-keyfile=/home/wangfo/wikipedia_text_old_ids.txt
+
+#进行随机读写的 key 文件
+keyfile=/path/to/wikipedia_text_old_ids_shuf.txt
 
 jdbc.driver=com.mysql.jdbc.Driver
-db.url=jdbc:mysql://192.168.0.108:3307/my_wiki
+db.url=jdbc:mysql://127.0.0.1/my_wiki
 db.user=root
 db.passwd=
-mysql.upsert=true
 
 ```
 
 启动测试脚本：
 
 ```bash
-./bin/ycsb run mongodb -s -P wikipedia_read.conf -threads 8 > read_wikipedia_thread_8.txt
+./bin/ycsb run jdbc -s -P wikipedia_read.conf -threads 8 > read_wikipedia_thread_8.txt
 ```
 
 #### 4.4. 读写混合测试
 
-CREATE TABLE `text_for_write` (   `old_id` int(10) unsigned NOT NULL AUTO_INCREMENT,   `old_text` mediumblob NOT NULL,   `old_flags` tinyblob NOT NULL,   PRIMARY KEY (`old_id`) ) ENGINE=ROCKSDB;
+在混合测试中会按预定比例将一部分数据写到一个临时表中去，使用 wikipeida 数据测试时可使用下面的 SQL 语句建立这个临时表：
+```sql
+CREATE TABLE `text_for_write` (`old_id` int(10) unsigned NOT NULL AUTO_INCREMENT, `old_text` mediumblob NOT NULL, `old_flags` tinyblob NOT NULL, PRIMARY KEY (`old_id`) ) ENGINE=ROCKSDB;
+```
+
+在开始每次混合测试时可以先将这个临时表清空：
+```sql
+truncate table text_for_write;
+```
 
 配置文件示例(`wikipedia_readwrite.conf `)：
 
 ```
 # wikipedia_readwrite.conf
 workload=com.yahoo.ycsb.workloads.MySQLReadByKeyFromFileWorkload
- 
-operationcount=64000
 
+# 总操作数，自由定义
+operationcount=64000000
+
+# 进行压测的数据表
 table=text
+# 写操作中数据插入的临时表
 writetable=text_for_write
-
+# 表的字段
 fieldnames=old_id,old_text,old_flags
+# 表的主键
 primarykey=old_id
 
-keyfile=/home/wangfo/wikipedia_text_old_ids.txt
-writerate=0.5
+#进行随机读写的 key 文件
+keyfile=/path/to/wikipedia_text_old_ids_shuf.txt
+
+# 写占的比例，0.05 表示 5%
+writerate=0.05
 
 jdbc.driver=com.mysql.jdbc.Driver
-db.url=jdbc:mysql://192.168.0.108:3307/my_wiki
+db.url=jdbc:mysql://127.0.0.1/my_wiki
 db.user=root
 db.passwd=
 mysql.upsert=true
