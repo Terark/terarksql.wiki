@@ -113,6 +113,8 @@ mysql.upsert=true
 
 #### 4.4. 读写混合测试
 
+CREATE TABLE `text_for_write` (   `old_id` int(10) unsigned NOT NULL AUTO_INCREMENT,   `old_text` mediumblob NOT NULL,   `old_flags` tinyblob NOT NULL,   PRIMARY KEY (`old_id`) ) ENGINE=ROCKSDB;
+
 配置文件示例(`wikipedia_readwrite.conf `)：
 
 ```
