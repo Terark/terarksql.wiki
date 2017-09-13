@@ -87,18 +87,21 @@ select old_id from text into outfile "/path/to/wikipedia_text_old_ids.txt";
 配置文件示例(`wikipedia_read.conf `)：
 ```
 # wikipedia_read.conf
-# 数据源的行数，用来内部计算一些hash值试用，与其他阶段数值需要相同
-recordcount=38508221
+workload=com.yahoo.ycsb.workloads.MySQLReadByKeyFromFileWorkload
+ 
+operationcount=64000
+ 
+table=text
+fieldnames=old_id,old_text,old_flags
+primarykey=old_id
+ 
+keyfile=/home/wangfo/wikipedia_text_old_ids.txt
 
-# 总操作数，自由定义
-operationcount=64000000
-workload=com.yahoo.ycsb.workloads.FileWorkload
-
-# 使用 uniform 分布进行读测试
-requestdistribution=uniform
-
-mongodb.url=mongodb://root:root@127.0.0.1:27017/database
-mongodb.upsert=true
+jdbc.driver=com.mysql.jdbc.Driver
+db.url=jdbc:mysql://192.168.0.108:3307/my_wiki
+db.user=root
+db.passwd=
+mysql.upsert=true
 
 ```
 
@@ -114,22 +117,24 @@ mongodb.upsert=true
 
 ```
 # wikipedia_readwrite.conf
-# 数据源的行数，用来内部计算一些hash值试用，与其他阶段数值需要相同
-recordcount=38508221
-# 总操作数，自由定义
-operationcount=64000000
-workload=com.yahoo.ycsb.workloads.FileWorkload
+workload=com.yahoo.ycsb.workloads.MySQLReadByKeyFromFileWorkload
+ 
+operationcount=64000
 
-# 使用 uniform 分布进行读测试
-requestdistribution=uniform
+table=text
+writetable=text_for_write
 
-mongodb.url=mongodb://root:root@127.0.0.1:27017/database
-mongodb.upsert=true
+fieldnames=old_id,old_text,old_flags
+primarykey=old_id
 
-# 写占的比例，0.05 表示 5%
-writerate=0.05
-# 批量度设置，一次读取多少数据
-batchread=1
+keyfile=/home/wangfo/wikipedia_text_old_ids.txt
+writerate=0.5
+
+jdbc.driver=com.mysql.jdbc.Driver
+db.url=jdbc:mysql://192.168.0.108:3307/my_wiki
+db.user=root
+db.passwd=
+mysql.upsert=true
 ```
 
 启动测试脚本：
