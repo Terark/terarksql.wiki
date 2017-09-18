@@ -1,3 +1,5 @@
+[[中文|使用 YCSB 测试 MySQL on TerarkDB]]
+
 ### 1. Install MySQL on TerarkDB under Docker
 
 [Docker Installation](https://github.com/Terark/mysql-on-terarkdb/wiki/Docker-Installation)
