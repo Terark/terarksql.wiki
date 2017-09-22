@@ -9,7 +9,7 @@
 ```bash
 CPU: Interl(R) Xeon(R) CPU E5-2630 v3 @ 2.4GHz x2 (16 核共 32 线程)
 Memory: DDR4 16G @ 1866 MHz x12 (共 192 G)
-HDD: ST2000DM001-1ER164 7200 rpm
+HDD: ST6000DM001-1XY17Z 7200 rpm
 OS: CentOS 7
 ```
 
