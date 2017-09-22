@@ -83,6 +83,10 @@ TerarkZipTable_indexCacheRatio=0.001
 
 以上配置即为此次测试的默认配置，以下测试中未特殊说明的配置都为以上列出配置或者默认配置。
 
+#### 测试结果总览
+
+![mysql-on-terarkdb test on hdd](img/MySQL-on-TerarkDB-HDD-Result.png)
+
 #### 1. 写入测试
 
 所有的写测试都使用 16 个线程
