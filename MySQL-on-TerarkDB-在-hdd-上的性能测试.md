@@ -75,8 +75,8 @@ TerarkZipTable 配置如下：
 ```bash
 TerarkZipTable_localTempDir=$PWD/terark-temp
 TerarkZipTable_keyPrefixLen=4
-TerarkZipTable_softZipWorkingMemLimit=32G
-TerarkZipTable_hardZipWorkingMemLimit=64G
+TerarkZipTable_softZipWorkingMemLimit=2G
+TerarkZipTable_hardZipWorkingMemLimit=4G
 TerarkZipTable_offsetArrayBlockUnits=128
 TerarkZipTable_indexCacheRatio=0.001
 ```
@@ -86,6 +86,11 @@ TerarkZipTable_indexCacheRatio=0.001
 #### 测试结果总览
 
 ![mysql-on-terarkdb test on hdd](img/MySQL-on-TerarkDB-HDD-Result.png)
+
+图中读/写磁盘速度仅为测出的读/写 ops 乘每条数据大小（约 2.8K）得到。
+
+在关闭 write ahead log 时，对磁盘的操作为顺序写入，可见写入速度较快。开启 write ahead log 后，因默认设置每次事物提交会进行同步，此时机械硬盘的性能极大的影响了数据库的写入性能，关闭 fsync 后，写性能有极大的提升。故在机械硬盘上使用 MySQL-on-TerarkDB 时应注意将 
+rocksdb_flush_log_at_trx_commit 设为 2,并将 rocksdb_background_sync 设为 ON，这样能极大的提升性能。
 
 #### 1. 写入测试
 
@@ -133,6 +138,8 @@ rocksdb_background_sync 默认设置为 OFF，设置为 ON 时会每秒同步（
 具体的配置选项在[这里](https://github.com/facebook/mysql-5.6/wiki/New-MySQL-RocksDB-Server-Variables)。
 
 ##### 1.2.1. 开启 fsync，TerarkDB 的临时目录和数据库在同一个机械硬盘中
+
+数据库默认设置为开启 fsync。
 
 因为机械硬盘的性能较差，开启 fsync 测试时只写入部分数据，压测时间均在 30 分钟以上。
 
@@ -191,6 +198,8 @@ sdb               0.00    23.67    0.00   35.60     0.00  1155.60    64.92     0
 ```
 
 ##### 1.2.2. 开启 fsync，TerarkDB 临时目录与数据库在不同的机械硬盘中
+
+通过将 rocksdb_flush_log_at_trx_commit 设为 2，可关闭在每次事物提交后进行同步。
 
 **测试时间为 46 分钟，共执行了 250000 次写操作，平均 ops 为 89。**
 
