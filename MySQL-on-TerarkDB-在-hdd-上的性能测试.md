@@ -89,8 +89,10 @@ TerarkZipTable_indexCacheRatio=0.001
 
 图中读/写磁盘速度仅为测出的读/写 ops 乘每条数据大小（约 2.8K）得到。
 
-在关闭 write ahead log 时，对磁盘的操作为顺序写入，可见写入速度较快。开启 write ahead log 后，因默认设置每次事物提交会进行同步，此时机械硬盘的性能极大的影响了数据库的写入性能，关闭 fsync 后，写性能有极大的提升。故在机械硬盘上使用 MySQL-on-TerarkDB 时应注意将 
-rocksdb_flush_log_at_trx_commit 设为 2,并将 rocksdb_background_sync 设为 ON，这样能极大的提升性能。
+由上结果可以看出在关闭 write ahead log 时，对磁盘的操作为顺序写入，可见写入速度较快。开启 write ahead log 后，因默认设置每次事务提交会进行同步，此时机械硬盘的性能极大的影响了数据库的写入性能，关闭 fsync 后，写性能有极大的提升。故在机械硬盘上使用 MySQL-on-TerarkDB 时应注意将 
+rocksdb_flush_log_at_trx_commit 设为 2，并将 rocksdb_background_sync 设为 ON，这样能极大的提升性能。在默认开启 fsync 的写测试中，因写入速度太慢，仅插入了部分数据，此时并不会引发 compact，这时无论 TerarkDB 临时目录是否和 MySQL-on-TerarkDB 在同一个磁盘，对性能都不会有影响。在随机读测试中，八个线程时，磁盘 IO 已经基本被占满，磁盘的性能成为瓶颈，这时即使使用 16 个线程性能也没有多大提升。读写混合测试时，若默认开启 fsync，写性能过低而导致整体 ops 不高，读写比例越高则读写混合 ops 越低。关闭 fsync 后，写性能大大提高，读写比例的提高也不会导致读写混合的 ops 迅速下降。
+
+以下是详细的测试过程与结果。
 
 #### 1. 写入测试
 
@@ -131,7 +133,7 @@ rocksdb_flush_log_at_trx_commit 设为 2,并将 rocksdb_background_sync 设为 O
 
 ##### 1.2. 开启 write ahread log
 
-MySQL-on-TerarkDB 和 MyRocks 一样，rocksdb_flush_log_at_trx_commit 默认设置为 1， 即在每次事物提交都会同步（fsync）文件。可将 rocksdb_flush_log_at_trx_commit 设置为 2， 即使用 rocksdb_background_sync 的计时器来同步文件。
+MySQL-on-TerarkDB 和 MyRocks 一样，rocksdb_flush_log_at_trx_commit 默认设置为 1， 即在每次事务提交都会同步（fsync）文件。可将 rocksdb_flush_log_at_trx_commit 设置为 2，即使用 rocksdb_background_sync 的计时器来同步文件。
 
 rocksdb_background_sync 默认设置为 OFF，设置为 ON 时会每秒同步（fsync）一次文件。
 
@@ -258,7 +260,7 @@ sdb               0.00    23.93    0.00   35.90     0.00  1127.33    62.80     0
 
 #### 1.2.3. 关闭 fsync
 
-通过将 rocksdb_flush_log_at_trx_commit 设为 2，可关闭在每次事物提交后进行同步。
+通过将 rocksdb_flush_log_at_trx_commit 设为 2，可关闭在每次事务提交后进行同步。
 
 **测试时间为 119 分钟，共执行了 38508221 次写操作，平均 ops 为 5407**
 
