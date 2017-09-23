@@ -4,6 +4,25 @@
 
 测试分为三阶段：写、随机读、读写混合
 
+使用测试程序为修改版的 [YCSB](https://github.com/Terark/YCSB) 的 dev 分支。
+
+测试的结果如下：
+
+![mysql-on-terarkdb test on hdd](img/MySQL-on-TerarkDB-HDD-Result.png)
+
+图中读/写磁盘速度仅为测出的读/写 ops 乘每条数据大小（约 2.8K）得到。
+
+由上结果可以看出在关闭 write ahead log 时，对磁盘的操作为顺序写入，可见写入速度较快。开启 write ahead log 后，因默认设置每次事务提交会进行同步（把数据真正写到磁盘），此时机械硬盘的性能极大的影响了数据库的写入性能，关闭 fsync 后，写性能有极大的提升。
+
+故在机械硬盘上使用 MySQL-on-TerarkDB 时应注意将 
+rocksdb_flush_log_at_trx_commit 设为 2，并将 rocksdb_background_sync 设为 ON，这样能极大的提升性能。
+
+在默认开启 fsync 的写测试中，因写入速度太慢，仅插入了一小部分数据，此时并不会引发 compact，这时无论 TerarkDB 临时目录是否和 MySQL-on-TerarkDB 在同一个磁盘，对性能都不会有影响。
+
+在随机读测试中，八个线程时，磁盘 IO 已经基本被占满，磁盘的性能成为瓶颈，这时即使使用 16 个线程性能也没有多大提升。读写混合测试时，若默认开启 fsync，写性能过低而导致整体 ops 不高，读写比例越高则读写混合 ops 越低。关闭 fsync 后，写性能大大提高，读写比例的提高也不会导致读写混合的 ops 迅速下降。
+
+以下是详细的测试过程与结果。
+
 测试平台如下：
 
 ```bash
@@ -13,7 +32,7 @@ HDD: ST6000DM001-1XY17Z 7200 rpm
 OS: CentOS 7
 ```
 
-使用测试程序为修改版的 [YCSB](https://github.com/Terark/YCSB) 的 dev 分支，测试使用的配置文件如下：
+YCSB 配置文件如下：
 
 ```bash
 workload=com.yahoo.ycsb.workloads.FileWorkload
@@ -82,17 +101,6 @@ TerarkZipTable_indexCacheRatio=0.001
 ```
 
 以上配置即为此次测试的默认配置，以下测试中未特殊说明的配置都为以上列出配置或者默认配置。
-
-#### 测试结果总览
-
-![mysql-on-terarkdb test on hdd](img/MySQL-on-TerarkDB-HDD-Result.png)
-
-图中读/写磁盘速度仅为测出的读/写 ops 乘每条数据大小（约 2.8K）得到。
-
-由上结果可以看出在关闭 write ahead log 时，对磁盘的操作为顺序写入，可见写入速度较快。开启 write ahead log 后，因默认设置每次事务提交会进行同步，此时机械硬盘的性能极大的影响了数据库的写入性能，关闭 fsync 后，写性能有极大的提升。故在机械硬盘上使用 MySQL-on-TerarkDB 时应注意将 
-rocksdb_flush_log_at_trx_commit 设为 2，并将 rocksdb_background_sync 设为 ON，这样能极大的提升性能。在默认开启 fsync 的写测试中，因写入速度太慢，仅插入了部分数据，此时并不会引发 compact，这时无论 TerarkDB 临时目录是否和 MySQL-on-TerarkDB 在同一个磁盘，对性能都不会有影响。在随机读测试中，八个线程时，磁盘 IO 已经基本被占满，磁盘的性能成为瓶颈，这时即使使用 16 个线程性能也没有多大提升。读写混合测试时，若默认开启 fsync，写性能过低而导致整体 ops 不高，读写比例越高则读写混合 ops 越低。关闭 fsync 后，写性能大大提高，读写比例的提高也不会导致读写混合的 ops 迅速下降。
-
-以下是详细的测试过程与结果。
 
 #### 1. 写入测试
 
