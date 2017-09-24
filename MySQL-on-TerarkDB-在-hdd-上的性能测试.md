@@ -10,9 +10,11 @@
 
 ![mysql-on-terarkdb test on hdd](img/MySQL-on-TerarkDB-HDD-Result.png)
 
-图中读/写磁盘速度仅为测出的读/写 ops 乘每条数据大小（约 2.8K）得到。
+其中 读/写磁盘速度 = 读/写 ops * 每条数据大小（约 2.8K）。
 
-由上结果可以看出在关闭 write ahead log 时，对磁盘的操作为顺序写入，可见写入速度较快。开启 write ahead log 后，因默认设置每次事务提交会进行同步（把数据真正写到磁盘），此时机械硬盘的性能极大的影响了数据库的写入性能，关闭 fsync 后，写性能有极大的提升。
+参数 ```write ahead log``` 一旦开启，则每次写会引入1次额外的写日志操作，也就意味着用户的每次写将对应2次系统写调用。对比关闭该参数时的1次系统调用，也即第一、四行速度差别的由来。
+
+参数 fsync 开启，则每次写操作都会落盘，此时机械硬盘的性能极大的影响了数据库的写入性能。对比第三、四行，此时性能落差有2个数量级之大。
 
 故在机械硬盘上使用 MySQL-on-TerarkDB 时应注意将 
 rocksdb_flush_log_at_trx_commit 设为 2，并将 rocksdb_background_sync 设为 ON，这样能极大的提升性能。
