@@ -15,7 +15,7 @@ HDD: ST6000DM001-1XY17Z 7200 rpm
 OS: CentOS 7
 ```
 
-测试使用的数据为 [wikipedia 数据](https://zh.wikipedia.org/wiki/Wikipedia:%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8B%E8%BD%BD)处理后的行文本文件，一共 38508221 条，每条约 2.8k，总大小 102G。
+测试使用的数据为 [wikipedia 数据](https://zh.wikipedia.org/wiki/Wikipedia:%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8B%E8%BD%BD)处理后的行文本文件，一共 38508221 条，每条约 2.8K，总大小 102G。
 
 测试的结果如下（每个线程对应一个客户端连接）：
 
