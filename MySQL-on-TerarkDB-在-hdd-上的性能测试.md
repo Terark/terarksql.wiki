@@ -118,7 +118,7 @@ TerarkZipTable_offsetArrayBlockUnits=128
 TerarkZipTable_indexCacheRatio=0.001
 ```
 
-以上配置即为此次测试的默认配置，以下测试中未特殊说明的配置都为以上列出配置或者默认配置。
+以上配置即为此次测试的默认配置，以下测试中未特殊说明的配置都为以上列出配置或者 MyRocks 数据库默认配置。
 
 #### 1. 写入测试
 
@@ -355,7 +355,7 @@ sdb               0.00     1.93 1489.60   43.40  7094.40 21705.33    37.57    30
 
 #### 1.2.3. 开启后台 fsync
 
-将 rocksdb_flush_log_at_trx_commit 设为 2，并将 rocksdb_background_sync 设为 ON，可设置启用后台 compact，每秒进行一次 fsync。
+将 ```rocksdb_flush_log_at_trx_commit``` 设为 2，并将 ```rocksdb_background_sync``` 设为 ON，可设置启用后台 compact，每秒进行一次 fsync。
 
 **测试时间为 137 分钟，共执行了 38,508,221 次写操作，平均 ops 为 4684**
 
