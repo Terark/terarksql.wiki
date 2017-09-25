@@ -6,6 +6,17 @@
 
 使用测试程序为修改版的 [YCSB](https://github.com/Terark/YCSB) 的 dev 分支。
 
+测试平台如下：
+
+```bash
+CPU: Interl(R) Xeon(R) CPU E5-2630 v3 @ 2.4GHz x2 (16 核共 32 线程)
+Memory: DDR4 16G @ 1866 MHz x12 (共 192 G)
+HDD: ST6000DM001-1XY17Z 7200 rpm
+OS: CentOS 7
+```
+
+测试使用的数据为 [wikipedia 数据库转储文件](https://zh.wikipedia.org/wiki/Wikipedia:%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8B%E8%BD%BD)经过处理后得到的行文本文件，共 102G。
+
 测试的结果如下：
 
 |                  项目                    |  OPS  | 时间（分钟） | 操作次数 | 写速度（KB/s） | 读速度（KB/s）|
@@ -37,15 +48,6 @@
 在随机读测试中，八个线程时，磁盘 IO 已经基本被占满，磁盘的性能成为瓶颈，这时即使使用 16 个线程性能也没有多大提升。读写混合测试时，若默认开启 fsync，写性能过低而导致整体 ops 不高，读写比例越高则读写混合 ops 越低。关闭 fsync 后，写性能大大提高，读写比例的提高也不会导致读写混合的 ops 迅速下降。
 
 以下是详细的测试过程与结果。
-
-测试平台如下：
-
-```bash
-CPU: Interl(R) Xeon(R) CPU E5-2630 v3 @ 2.4GHz x2 (16 核共 32 线程)
-Memory: DDR4 16G @ 1866 MHz x12 (共 192 G)
-HDD: ST6000DM001-1XY17Z 7200 rpm
-OS: CentOS 7
-```
 
 YCSB 配置文件如下：
 
