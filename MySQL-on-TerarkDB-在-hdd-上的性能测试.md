@@ -10,10 +10,10 @@
 
 |                  项目                    |  OPS  | 时间（分钟） | 操作次数 | 写速度（KB/s） | 读速度（KB/s）|
 |-----------------------------------------| ----- | ------------| ------- | ------------- | ------------|
-| 写（关闭 wal，临时目录与数据库目录不同硬盘）| 11373 | 56 | 38508221 | 31844 | 0 |
-| 写（开启 wal，开启 fsync，临时目录与数据库目录同一硬盘）| 89 | 47 | 250000 | 249 | 0 |
-| 写（开启 wal，开启 fsync，临时目录与数据库目录不同硬盘）| 89 | 46 | 250000 | 249 | 0 |
-| 写（开启 wal，关闭 fsync，临时目录与数据库目录统一硬盘）| 5407 | 118 | 38508221 | 15140 | 0 |
+| 写（关闭 wal，<br/>临时目录与数据库目录不同硬盘）| 11373 | 56 | 38508221 | 31844 | 0 |
+| 写（开启 wal，开启 fsync，<br/>临时目录与数据库目录同一硬盘）| 89 | 47 | 250000 | 249 | 0 |
+| 写（开启 wal，开启 fsync，<br/>临时目录与数据库目录不同硬盘）| 89 | 46 | 250000 | 249 | 0 |
+| 写（开启 wal，关闭 fsync，<br/>临时目录与数据库目录统一硬盘）| 5407 | 118 | 38508221 | 15140 | 0 |
 | 读 | 2435 | 26 | 3850822 | 0 | 6818 |
 | 读（8 线程）| 2125 | 30 | 3850822 | 0 | 5950 |
 | 读写混合（开启 fsync，读占 0.048） | 433 | 38 | 1000000 读、50339 写 | 59 | 1213 |
@@ -30,7 +30,7 @@
 参数 fsync 开启，则每次写操作都会落盘，此时机械硬盘的性能极大的影响了数据库的写入性能。对比第三、四行，此时性能落差有2个数量级之大。
 
 故在机械硬盘上使用 MySQL-on-TerarkDB 时，建议关闭 fsync， 即将 
-rocksdb_flush_log_at_trx_commit 设为 2、 rocksdb_background_sync 设为 ON（具体选项说明见 1.2.1），这样能极大的提升性能（但因为持久化的间隔变为每秒一次，所以在断电等意外情况发生时可能会有数据丢失）。
+```rocksdb_flush_log_at_trx_commit``` 设为 2、 ```rocksdb_background_sync``` 设为 ON（具体选项说明见 1.2.1），这样能极大的提升性能（但因为持久化的间隔变为每秒一次，所以在断电等意外情况发生时可能会有数据丢失）。
 
 在默认开启 fsync 的写测试中，因写入速度太慢，仅插入了一小部分数据，此时并不会引发 compact，这时无论 TerarkDB 临时目录是否和 MySQL-on-TerarkDB 在同一个磁盘，对性能都不会有影响。
 
@@ -102,7 +102,7 @@ binlog-format=ROW
 secure_file_priv=""
 ```
 
-其中 /disk2 即为测试所用的机械硬盘，general_log 和 log-bin 都被关闭。其他选项均为默认值。
+其中 /disk2 即为测试所用的机械硬盘，```general_log``` 和 ```log-bin``` 都被关闭。其他选项均为默认值。
 
 TerarkZipTable 配置如下：
 
@@ -123,7 +123,7 @@ TerarkZipTable_indexCacheRatio=0.001
 
 ##### 1.1. 关闭 write ahead log 
 
-为了使数据尽快的导入到磁盘中，首先将 write ahead log 关闭（rocksdb-write-disable-wal 设为 ON），并将 TerarkDB 的临时目录放在另外的 ssd 盘中，且在导入数据时未限制内存，此时设置 TerarkZipTable_softZipWorkingMemLimit 为 32G、TerarkZipTable_hardZipWorkingMemLimit 为 64G。
+为了使数据尽快的导入到磁盘中，首先将 ```write ahead log``` 关闭（```rocksdb-write-disable-wal``` 设为 ON），并将 TerarkDB 的临时目录放在另外的 ssd 盘中，且在导入数据时未限制内存，此时设置 ```TerarkZipTable_softZipWorkingMemLimit``` 为 32G、```TerarkZipTable_hardZipWorkingMemLimit``` 为 64G。
 
 **测试时间为 56 分钟，共执行了 38,508,221 次写操作，平均 ops 为 11,373 。** 
 
@@ -157,15 +157,15 @@ TerarkZipTable_indexCacheRatio=0.001
 
 ##### 1.2. 开启 write ahread log
 
-wikipedia 数据经过压缩后大大小为 22G。为了测试 MySQL-on-TerarkDB 在机械硬盘上的实际读写性能，这里使用 cgroup 将其能使用内存限制为 16G，此时设置 TerarkZipTable_softZipWorkingMemLimit 为 2G、TerarkZipTable_hardZipWorkingMemLimit 为 4G。
+wikipedia 数据经过压缩后大大小为 22G。为了测试 MySQL-on-TerarkDB 在机械硬盘上的实际读写性能，这里使用 cgroup 将其能使用内存限制为 16G，此时设置 ```TerarkZipTable_softZipWorkingMemLimit``` 为 2G、```TerarkZipTable_hardZipWorkingMemLimit``` 为 4G。
 
 ##### 1.2.1. 开启 fsync，TerarkDB 的临时目录和数据库在同一个机械硬盘中
 
-数据库默认设置为开启 fsync，既 rocksdb_flush_log_at_trx_commit 默认设置为 1， 在每次事务提交都会同步（fsync）文件。可将 rocksdb_flush_log_at_trx_commit 设置为 2，即使用 rocksdb_background_sync 的计时器来同步文件。
+数据库默认设置为开启 fsync，既 ```rocksdb_flush_log_at_trx_commit``` 默认设置为 1， 在每次事务提交都会同步（fsync）文件。可将 ```rocksdb_flush_log_at_trx_commit``` 设置为 2，即使用 ```rocksdb_background_sync``` 的计时器来同步文件。
 
-rocksdb_background_sync 默认设置为 OFF，设置为 ON 时会每秒同步（fsync）一次文件。
+```rocksdb_background_sync``` 默认设置为 OFF，设置为 ON 时会每秒同步（fsync）一次文件。
 
-rocksdb_flush_log_at_trx_commit、rocksdb_background_sync 说明如下：
+```rocksdb_flush_log_at_trx_commit```、```rocksdb_background_sync``` 说明如下：
 
 - rocksdb-background-sync : Enables MyRocks to issue fsyncs for the WAL files every second. If WAL files are sync'ed on every commits, then enabling this option is redundant.
 - rocksdb-flush-log-at-trx-commit : Sync'ing on transaction commit similar to innodb-flush-log-at-trx-commit.
