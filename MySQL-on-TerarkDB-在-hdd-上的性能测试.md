@@ -2,7 +2,7 @@
 
 此次测试为测试 MySQL-on-TerarkDB 在机械硬盘上的性能表现。
 
-测试分为三阶段：写、随机读、读写混合
+测试分为三阶段：写、随机读、读写混合（随机读，随机写）
 
 使用测试程序为修改版的 [YCSB](https://github.com/Terark/YCSB) 的 dev 分支。
 
