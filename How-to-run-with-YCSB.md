@@ -71,21 +71,22 @@ sed 's,^\(\w*\)/,\1,' movies.txt > movies_ycsb.txt
 ```bash
 git clone git@github.com:Terark/YCSB.git
 cd YCSB
+checkout dev
 mvn clean package
 ```
 
 解压编译生成的可执行文件
 ```bash
 cd jdbc/target
-tar -zxvf ycsb-jdbc-binding-0.10.0-SNAPSHOT.tar.gz
-cd ycsb-jdbc-binding-0.10.0-SNAPSHOT
+tar -zxvf ycsb-jdbc-binding-0.13.0-SNAPSHOT.tar.gz
+cd ycsb-jdbc-binding-0.13.0-SNAPSHOT
 ```
 ### 5. 下载 mysql-connector-java-x.x.xx-bin.jar
 下载 [mysql-connector-java-x.x.xx-bin.jar](https://dev.mysql.com/downloads/connector/j/5.1.html)，并置于 `lib/` 下
 
 ### 6. 配置测试以及连接信息
 编辑 conf/db.properties 配置连接信息
-```
+```ini
 jdbc.driver=com.mysql.jdbc.Driver
 
 #指定 MySQL server 所在的地址以及测试所用数据库
@@ -99,7 +100,7 @@ db.passwd=
 ```
 
 编辑 workloads/workloadc 配置测试信息
-```
+```ini
 # 插入记录总数
 recordcount=7911684
 
