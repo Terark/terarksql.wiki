@@ -17,7 +17,7 @@
 参数 ```fsync``` 开启，则每次写操作都会落盘，此时机械硬盘的性能极大的影响了数据库的写入性能。对比第三、四行，此时性能落差有2个数量级之大。
 
 故在机械硬盘上使用 MySQL-on-TerarkDB 时，建议关闭 fsync， 即将 
-rocksdb_flush_log_at_trx_commit 设为 2、 rocksdb_background_sync 设为 ON（具体选项说明见 1.2.1），这样能极大的提升性能（但因为持久化的间隔变为每秒一次，所以可能会有小概率的数据丢失）。
+rocksdb_flush_log_at_trx_commit 设为 2、 rocksdb_background_sync 设为 ON（具体选项说明见 1.2.1），这样能极大的提升性能（但因为持久化的间隔变为每秒一次，所以在断电等意外情况发生时可能会有数据丢失）。
 
 在默认开启 fsync 的写测试中，因写入速度太慢，仅插入了一小部分数据，此时并不会引发 compact，这时无论 TerarkDB 临时目录是否和 MySQL-on-TerarkDB 在同一个磁盘，对性能都不会有影响。
 
