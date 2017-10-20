@@ -1,0 +1,60 @@
+### 1. 下载编译好的二进制包
+
+```bash
+wget http://terark-downloads.oss-cn-qingdao.aliyuncs.com/mysql_rocksdb/r5.6.35/mysql-on-terarkdb-Linux-x86_64-g%2B%2B-4.8-bmi2-0.tar.xz
+```
+
+### 2. 解压缩到相应的目录
+
+```bash
+tar Jxvf mysql-on-terarkdb-Linux-x86_64-g++-4.8-bmi2-0.tar.xz -C /path/to/
+```
+
+### 3. 将配置文件、脚本中的目录替换成正确的目录
+
+```bash
+cd /path/to/mysql-on-terarkdb-4.8-bmi2-0
+sed -i "s?home/mysql-on-terarkdb-4.8-bmi2-0?/path/to/mysql-on-terarkdb-4.8-bmi2-0?g" support-files/mysql.server
+sed -i "s?home/mysql-on-terarkdb-4.8-bmi2-0?/path/to/mysql-on-terarkdb-4.8-bmi2-0?g" bin/mysqld_safe
+sed -i "s?home/mysql-on-terarkdb-4.8-bmi2-0?/path/to/mysql-on-terarkdb-4.8-bmi2-0?g" my.cnf
+sed -i "s?home/mysql-on-terarkdb-4.8-bmi2-0?/path/to/mysql-on-terarkdb-4.8-bmi2-0?g" init.sh
+```
+
+### 4. 添加 mysql 用户及用户组
+
+```bash
+groupadd mysql
+useradd -g mysql mysql
+```
+
+### 5. 初始化数据库
+
+```
+sudo ./init.sh
+```
+
+### 6. 启动数据库
+
+```
+sudo ./start.sh
+```
+
+### 7. 验证 TerarkDB 是否正确启动
+
+```
+mysql -uroot -h0.0.0.0 \
+"select * from information_schema.ROCKSDB_CF_OPTIONS
+  where OPTION_TYPE='TABLE_FACTORY_NAME';"
+```
+
+若输出为：
+```
++------------+--------------------+----------------+
+| CF_NAME    | OPTION_TYPE        | VALUE          |
++------------+--------------------+----------------+
+| __system__ | TABLE_FACTORY_NAME | TerarkZipTable |
+| default    | TABLE_FACTORY_NAME | TerarkZipTable |
++------------+--------------------+----------------+
+```
+
+则 MySQL-on-TerarkDB 被正确的启动了。
