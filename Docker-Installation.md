@@ -36,12 +36,12 @@ Then you will enter the container's shell, our program is located at `/home/mysq
 
 ```
 # Start MySQL
-cd /home/mysql-on-terarkdb-4.8-bmi2-0
+cd /usr/local/mysql-on-terarkdb-4.8-bmi2-0
 ./start.sh
 
 # Enter mysql client shell
 cd bin
-./mysql
+./mysql -uroot -h127.0.0.1
 
 # Validate TerarkDB engine
 select * from information_schema.ROCKSDB_CF_OPTIONS
