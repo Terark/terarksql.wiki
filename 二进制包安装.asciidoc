@@ -45,7 +45,7 @@ sudo ./init.sh
 ```bash
 sudo ./start.sh
 ```
-TerarkDB 相关选项在 ```start.sh``` 中通过环境变量设置，具体说明在[这里](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#3-try-terarkdb)
+TerarkDB 相关选项在 ```start.sh``` 中通过环境变量设置，具体说明在(这里)[https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#3-try-terarkdb]
 
 ### 7. 验证 TerarkDB 是否被正确启动
 
