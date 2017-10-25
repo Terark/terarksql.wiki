@@ -47,6 +47,11 @@ sudo ./start.sh
 ```
 TerarkDB 相关选项在 ```start.sh``` 中通过环境变量设置，具体说明在[这里](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#3-try-terarkdb)
 
+亦可使用如下方式启动：
+```
+sudo ./mysql_on_terarkdb.server start
+```
+
 ### 7. 验证 TerarkDB 是否被正确启动
 
 ```bash
