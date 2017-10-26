@@ -17,7 +17,9 @@ cd /path/to/mysql-on-terarkdb-4.8-bmi2-0
 sed -i "s:/usr/local/mysql-on-terarkdb-4.8-bmi2-0:/path/to/mysql-on-terarkdb-4.8-bmi2-0:g" support-files/mysql.server
 sed -i "s:/usr/local/mysql-on-terarkdb-4.8-bmi2-0:/path/to/mysql-on-terarkdb-4.8-bmi2-0:g" bin/mysqld_safe
 sed -i "s:/usr/local/mysql-on-terarkdb-4.8-bmi2-0:/path/to/mysql-on-terarkdb-4.8-bmi2-0:g" my.cnf
+sed -i "s:/usr/local/mysql-on-terarkdb-4.8-bmi2-0:/path/to/mysql-on-terarkdb-4.8-bmi2-0:g" start.sh
 sed -i "s:/usr/local/mysql-on-terarkdb-4.8-bmi2-0:/path/to/mysql-on-terarkdb-4.8-bmi2-0:g" init.sh
+sed -i "s:/usr/local/mysql-on-terarkdb-4.8-bmi2-0:/path/to/mysql-on-terarkdb-4.8-bmi2-0:g" mysql_on_terarkdb.server
 ```
 
 ### 4. 添加 mysql 用户及用户组
