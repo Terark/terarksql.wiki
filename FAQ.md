@@ -25,3 +25,8 @@ Here's the most important two variables:
 SET session sql_log_bin=0;              -- disable log
 SET rocksdb_commit_in_the_middle=1;     -- commit transaction every 1000(default value) inserts
 ```
+## How to execute compact?
+
+```
+set global rocksdb_compact_cf='default';
+```
