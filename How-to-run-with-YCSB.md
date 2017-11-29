@@ -60,12 +60,14 @@ create table usertable(
 ```
 
 ### 3. 下载、处理测试所需数据
-我们测试使用的是 [Amazon movie data](https://snap.stanford.edu/data/web-Movies.html)，下载存为 movies.txt
-
-使用以下命令处理下载下来的 movies.txt，将列名中的 / 去掉：
-```bash
-sed 's,^\(\w*\)/,\1,' movies.txt > movies_ycsb.txt
+我们测试使用的是 [Amazon movie data](https://snap.stanford.edu/data/web-Movies.html)，下载存为 movies.txt，然后使用 [parser](https://github.com/Terark/amazon-movies-parser.git) 将源数据文件转换成行文本
 ```
+git clone https://github.com/Terark/amazon-movies-parser
+cd amazon-movies-parser
+g++ -o parser amazon-moive-parser.cpp -std=c++11
+./parser /path/to/movies.txt /path/to/movies_flat.txt
+```
+movies_flat.txt 即为转换后的行文本文件
 
 ### 4. 获取并编译 Terark 修改版的 YCSB
 ```bash
@@ -85,77 +87,42 @@ cd ycsb-jdbc-binding-0.13.0-SNAPSHOT
 下载 [mysql-connector-java-x.x.xx-bin.jar](https://dev.mysql.com/downloads/connector/j/5.1.html)，并置于 `lib/` 下
 
 ### 6. 配置测试以及连接信息
-编辑 conf/db.properties 配置连接信息
+新建 movies.conf 配置测试信息
 ```ini
+# movie.conf
+recordcount=7911683
+operationcount=200000
+ 
+workload=com.yahoo.ycsb.workloads.FileWorkload
+ 
 jdbc.driver=com.mysql.jdbc.Driver
-
-#指定 MySQL server 所在的地址以及测试所用数据库
 db.url=jdbc:mysql://127.0.0.1:3306/ycsb
-
-# 测试所使用用户
 db.user=root
-
-# 用户对应密码（无则留空）
 db.passwd=
+ 
+datafile=/path/to/movies_flat.txt
+ 
+fieldnames=productproductId,reviewuserId,reviewprofileName,reviewhelpfulness,reviewscore,reviewtime,reviewsummary,reviewtext
+delimiter=\t
+usecustomkey=flase
+ 
+writeinread=flase
+readproportion=0.95
+writeproportion=0.05
 ```
-
-编辑 workloads/workloadc 配置测试信息
-```ini
-# 插入记录总数
-recordcount=7911684
-
-# 请求操作数
-operationcount=10000000
-
-workload=com.yahoo.ycsb.workloads.CoreWorkload
-
-# 是否读写所有的字段
-readallfields=true
-writeallfields=true
-
-# 读操作比例
-readproportion=1
-
-# 更新操作比例
-updateproportion=0
-
-# 扫描操作比例
-scanproportion=0
-
-# 插入操作比例
-insertproportion=0
-
-# request 阶段时请求分布（uniform/zipform）
-requestdistribution=zipfian
-
-# 是否使用 movie 数据
-movie=true
-
-# movie 数据所在目录
-movie_path=path/to/movies_ycsb.txt
-
-# 为 false 时使用 movie 中的数据更新表
-sourcefromself=false
-
-# 测试表字段数
-fieldcount=8
-```
+相关选项说明在[这里](https://github.com/Terark/YCSB/blob/dev/README-terark.md)
 
 ### 7. 加载数据
 ```bash
-bin/ycsb load jdbc \
-    -P workloads/workloadc \
-    -P conf/db.properties \
+bin/ycsb load jdbc -s \
+    -P movies.conf \
     -threads 16 \
-    > movies_load_thread_16.txt
 ```
 `-threads 16` 指定线程数为 16
 
 ### 8. 进行测试
 ```bash
 bin/ycsb run jdbc -s \
-    -P workloads/workloadc \
-    -P conf/db.properties \
+    -P movies.conf \
     -threads 16 \
-    > workloadc_read_thread_16.txt
 ```
