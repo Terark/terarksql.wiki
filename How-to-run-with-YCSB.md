@@ -22,9 +22,11 @@ rocksdb_base_background_compactions=1
 rocksdb_max_background_compactions=8
 rocksdb_max_total_wal_size=4G
 rocksdb_max_background_flushes=4
-rocksdb_block_size=16384
-rocksdb_block_cache_size=32G
-rocksdb_table_cache_numshardbits=6
+
+# TerarkDB 引擎不需要这三个参数
+#rocksdb_block_size=16384
+#rocksdb_block_cache_size=32G
+#rocksdb_table_cache_numshardbits=6
 
 # rate limiter
 rocksdb_bytes_per_sync=4194304
