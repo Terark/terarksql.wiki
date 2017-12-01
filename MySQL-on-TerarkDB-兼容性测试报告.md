@@ -6,3 +6,6 @@
 
 ### Bloom Filter 相关的测试
 TerarkDB 不需要 Bloom Filter，但 RocksDB 原版需要 Bloom Filter，这些测试不影响 TerarkDB 的功能。
+
+- rocksdb.bloomfilter2
+- rocksdb.bloomfilter
