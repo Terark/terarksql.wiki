@@ -36,11 +36,16 @@ select * from information_schema.ROCKSDB_CF_OPTIONS where OPTION_TYPE='TABLE_FAC
 
 #### 1.2 rocksdb.mysqldump2
 
-相关语句：`select case when variable_value - @a > 100 then 'true' else 'false' end from information_schema.global_status where variable_name='rocksdb_block_cache_add';
+相关语句：
+```
+select case when variable_value - @a > 100 then 'true' else 'false' end 
+       from information_schema.global_status 
+       where variable_name='rocksdb_block_cache_add';
+```
 
 预期结果：
 ```
-case when variable_value - @a > 100 then 'true' else 'false' end`
+case when variable_value - @a > 100 then 'true' else 'false' end
 true
 ```
 
@@ -115,7 +120,7 @@ id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	Extra
 id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	Extra
 1	SIMPLE	t2	custom_p2	ref	col3	col3	258	const	2	Using where
 ```
-其中 rows 为估计值，对于功能不造成影响。
+其中 rows 为估计值，对功能不造成影响。
 
 #### 1.6 rocksdb.add_index_inplace
 
@@ -126,8 +131,14 @@ MySQL on TerarkDB 对于少量数据不会执行 compact，在测试中主动对
 ### 2. rocksdb_sys_vars
 #### 2.1 rocksdb_sys_vars.all_vars
 
-相关语句：```select variable_name as `There should be *no* variables listed below:` from t2
-left join t1 on variable_name=test_name where test_name is null ORDER BY variable_name;```
+相关语句：
+```
+select variable_name as `There should be *no* variables listed below:` 
+       from t2 left join t1 
+       on variable_name=test_name 
+       where test_name is null 
+       ORDER BY variable_name;
+```
 
 预期结果：
 ```
