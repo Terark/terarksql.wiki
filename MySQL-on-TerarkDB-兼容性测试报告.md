@@ -7,7 +7,7 @@ MySQL on TerarkDB 基于 MyRocks，使用了基于 Terark 可检索压缩专利�
 MyRocks 针对自身特点提供了一系列的测试。这些测试共有五类：rocksdb，rocksdb_hotbackup，rocksdb_rpl，rocksdb_stress，rocksdb_sys_vars，以下是 MySQL on TerarkDB 的测试结果。
 
 | suite | total | succes | fail |
-| ----- | ----- | ----- | ----- |
+| ----- |:-----:|:-----:|:-----:|
 | rocksdb |
 | rocksdb_hotbackup | 6 | 4 | 2|
 | rocksdb_rpl | 7 | 7 | 0 |
