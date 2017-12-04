@@ -37,11 +37,18 @@ select * from information_schema.ROCKSDB_CF_OPTIONS where OPTION_TYPE='TABLE_FAC
 #### 1.2 rocksdb.mysqldump2
 
 相关语句：`select case when variable_value - @a > 100 then 'true' else 'false' end from information_schema.global_status where variable_name='rocksdb_block_cache_add';
- case when variable_value - @a > 100 then 'true' else 'false' end`
 
-预期结果：```true```
+预期结果：
+```
+case when variable_value - @a > 100 then 'true' else 'false' end`
+true
+```
 
-测试结果：```false```
+测试结果：
+```
+case when variable_value - @a > 100 then 'true' else 'false' end`
+false
+```
 
 与 cache 相关，当前版本 MyRocks 也不能通过。
 
