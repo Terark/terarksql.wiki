@@ -126,7 +126,7 @@ id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	Extra
 
 #### 1.7 rocksdb.drop_table2
 
-MySQL on TerarkDB 对于少量数据不会执行 compact，在测试中主动对多个 cf 进行 compact 即可通过。
+MySQL on TerarkDB 对于少量数据不会自动执行 compact，在测试中主动对多个 cf 进行 compact 即可通过。
 
 ### 2. rocksdb_sys_vars
 #### 2.1 rocksdb_sys_vars.all_vars
