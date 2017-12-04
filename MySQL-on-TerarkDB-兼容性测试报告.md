@@ -135,13 +135,11 @@ id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	Extra
 在 universal compaction 中，所有 Level 之间没有重叠的 seqnum（相当于数据插入的时间），从而，要保持这个不变式，就不能按 Key Range 去 Compact 不同 Level 中的数据，所以，在 CompactRange 的实现中，如果是 universal compaction，就忽略 Key Range，总是 compact 所有数据。
 
 于是，在 drop table 时，第一步不受影响，仍然有效，但是第二步非常要命，哪怕我们删除的 table 只占所有数据的万分之一，它也会去 Compact
- 所有数据。
+ 所有数据。所以，我们对 MyRocks 做了一个修改，在 drop table 时，如果是 universal compaction，就跳过第二步的 CompactRange。
 
-所以，我们对 MyRocks 做了一个修改，在 drop table 时，如果是 universal compaction，就跳过第二步的 CompactRange。
+同时，我们对第一步增加了一个优化：每次 drop table 时，把新被 drop 的 table(极其 index) 加入被删除列表，如果某个 SST 只包含被删除列表中的数据，就把这个 SST 删除。———因为跳过了第二步，drop table 时会遗留数据，drop 多个 table，遗留的数据会增加，这些数据只要在 Key Range 上连续起来，就很有可能完全覆盖了某个(或多个) SST。
 
-同时，我们对第一步增加了一个优化：每次 drop table 时，把新被 drop 的 table(极其 index) 加入被删除列表，如果某个 SST 只包含被删除列表中的数据，就把这个 SST 删除。
-
-所以，这个用例跑不通就可以理解了，当然，如果我们在 drop table 之后，主动对所有 cf 进行 compact，测试就可以通过了。
+到此为止，这个用例跑不通就可以理解了，当然，如果我们在 drop table 之后，主动对所有 cf 进行 compact，测试就可以通过了。
 
 ### 2. rocksdb_sys_vars
 #### 2.1 rocksdb_sys_vars.all_vars
