@@ -126,7 +126,18 @@ id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	Extra
 
 #### 1.7 rocksdb.drop_table2
 
-MySQL on TerarkDB 对于少量数据不会自动执行 compact，在测试中主动对多个 cf 进行 compact 即可通过。
+这一块背景比较复杂，MyRocks 在 drop table 时，会先后做两件事情：
+1. 把**只包含该 table(极其 index)** 的 sst 直接删除
+2. 执行 CompactRange，彻底删除该 table 所有相关的数据。
+
+对于 Level Compaction，这个策略很高效，但是，MySQL on TerarkDB 默认使用的是 universal compaction，事情就比较麻烦了————
+
+在 universal compaction 中，所有 Level 之间没有重叠的 seqnum（相当于数据插入的时间），从而，要保持这个不变式，就不能按 Key Range 去 Compact 不同 Level 中的数据，所以，在 CompactRange 的实现中，如果是 universal compaction，就忽略 Key Range，总是 compact 所有数据。
+
+于是，在 drop table 时，第一步不受影响，仍然有效，但是第二步非常要命，哪怕我们删除的 table 只占所有数据的万分之一，它也会去 Compact
+ 所有数据。所以我们做了一个修改，在 drop table 时，如果是 universal compaction 就跳过第二步的 CompactRange。同时，我们对第一步增加了一个优化：每次 drop table 时，把新被 drop 的 table(极其 index) 加入被删除列表，如果某个 SST 只包含被删除列表中的数据，就把这个 SST 删除。
+
+所以，这个用例跑不通就可以理解了，如果我们在 drop table 之后，主动对所有 cf 进行 compact，测试就可以通过了。
 
 ### 2. rocksdb_sys_vars
 #### 2.1 rocksdb_sys_vars.all_vars
