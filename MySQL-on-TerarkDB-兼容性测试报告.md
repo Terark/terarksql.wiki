@@ -164,7 +164,7 @@ id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	Extra
 id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	Extra
 1	SIMPLE	t2	custom_p2	ref	col3	col3	258	const	2	Using where
 ```
-其中 rows 为估计值，对功能不造成影响。
+其中 rows 为估计值，对功能不影响。
 
 #### 1.6 rocksdb.add_index_inplace
 
