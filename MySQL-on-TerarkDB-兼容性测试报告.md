@@ -7,10 +7,10 @@ MyRocks 针对自身特点提供了一系列的测试。这些测试共有五类
 | suite | total | succes | fail |
 | ----- |:-----:|:-----:|:-----:|
 | rocksdb |    | | 12 |
-| rocksdb_rpl | 7 | 7 | 0 |
 | rocksdb_stress | 2 | 2 | 0 |
 | rocksdb_sys_vars | 110 | 108 | 2 |
 | rocksdb_hotbackup | 6 | 4 | 2|
+| rocksdb_rpl | 13 | 12 | 1 |
 
 ## MySQL on TerarkDB 与 MyRocks 不兼容的部分
 
@@ -287,6 +287,23 @@ t1	ROCKSDB	10	Fixed	#	#	400	0	0	0	4	NULL	NULL	NULL	latin1_swedish_ci	NULL
 ```
 
 其中 Rows 为估计值，MySQL on TerarkDB 压缩算法与 MyRocks 不同，故结果不一致，不影响功能。
+
+### 3. rocksdb_hostbackup
+
+#### 3.1 rocksdb_hotbackup.slocket
+
+#### 3.2 rocksdb_hotbackup.gtid
+
+### 4. rocksdb_rpl
+
+#### 4.1 rocksdb_rpl.multiclient_2pc
+
+错误信息：
+```
+mysqltest: At line 39: query 'SET GLOBAL ROCKSDB_WRITE_SYNC = OFF' failed: 1193: Unknown system variable 'ROCKSDB_WRITE_SYNC'
+```
+
+MyRocks 变量 ROCKSDB_WRITE_SYNC 不存在，或改名，测试未及时更新，原版 MyRocks 也不能通过。
 
 ### Bloom Filter 相关的测试
 TerarkDB 不需要 Bloom Filter，但 RocksDB 原版需要 Bloom Filter，这些测试不影响 TerarkDB 的功能。
