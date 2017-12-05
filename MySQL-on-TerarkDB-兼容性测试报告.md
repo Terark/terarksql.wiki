@@ -92,6 +92,52 @@ t1	1	t1_4	2	c2	A	100595	NULL	NULL	YES	LSMTREE
 t1	1	t1_5	1	c2	A	11177	NULL	NULL	YES	LSMTREE		
 t1	1	t1_5	2	c1	A	100595	NULL	NULL	YES	LSMTREE
 ```
+相关语句：```SELECT table_name, table_rows FROM information_schema.tables WHERE table_schema = DATABASE();```
+
+预期结果：
+```
+table_name	table_rows
+t1	100000
+```
+
+测试结果：
+```
+table_name	table_rows
++t1	100403
+```
+
+`rocksdb.cardinality` 测试的输出如下：
+```
+show index in t1;
+ Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment
+-t1	0	PRIMARY	1	id	A	100000	NULL	NULL		LSMTREE		
+-t1	1	t1_1	1	id	A	100000	NULL	NULL		LSMTREE		
+-t1	1	t1_1	2	i1	A	100000	NULL	NULL	YES	LSMTREE		
+-t1	1	t1_2	1	i1	A	100000	NULL	NULL	YES	LSMTREE		
+-t1	1	t1_2	2	i2	A	100000	NULL	NULL	YES	LSMTREE		
+-t1	1	t1_3	1	i2	A	11111	NULL	NULL	YES	LSMTREE		
+-t1	1	t1_3	2	i1	A	100000	NULL	NULL	YES	LSMTREE		
+-t1	1	t1_4	1	c1	A	100000	NULL	NULL	YES	LSMTREE		
+-t1	1	t1_4	2	c2	A	100000	NULL	NULL	YES	LSMTREE		
+-t1	1	t1_5	1	c2	A	11111	NULL	NULL	YES	LSMTREE		
+-t1	1	t1_5	2	c1	A	100000	NULL	NULL	YES	LSMTREE		
++t1	0	PRIMARY	1	id	A	100403	NULL	NULL		LSMTREE		
++t1	1	t1_1	1	id	A	100403	NULL	NULL		LSMTREE		
++t1	1	t1_1	2	i1	A	100403	NULL	NULL	YES	LSMTREE		
++t1	1	t1_2	1	i1	A	100403	NULL	NULL	YES	LSMTREE		
++t1	1	t1_2	2	i2	A	100403	NULL	NULL	YES	LSMTREE		
++t1	1	t1_3	1	i2	A	11155	NULL	NULL	YES	LSMTREE		
++t1	1	t1_3	2	i1	A	100403	NULL	NULL	YES	LSMTREE		
++t1	1	t1_4	1	c1	A	100403	NULL	NULL	YES	LSMTREE		
++t1	1	t1_4	2	c2	A	100403	NULL	NULL	YES	LSMTREE		
++t1	1	t1_5	1	c2	A	11155	NULL	NULL	YES	LSMTREE		
++t1	1	t1_5	2	c1	A	100403	NULL	NULL	YES	LSMTREE		
+ SELECT table_name, table_rows FROM information_schema.tables WHERE table_schema = DATABASE();
+ table_name	table_rows
+-t1	100000
++t1	100403
+```
+
 Cardinality 为估计值，且需要在数据写入 SST 后才能计算得出，对功能不影响。
 
 #### 1.4 rocksdb.optimize_table
