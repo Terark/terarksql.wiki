@@ -101,7 +101,7 @@ t1	100000
 测试结果：
 ```
 table_name	table_rows
-+t1	100403
+t1	100403
 ```
 
 `rocksdb.cardinality` 测试的输出如下：
@@ -149,7 +149,7 @@ checking sst file reduction on optimize table from 0 to 1..
 sst file reduction was not enough. 7140->7140 (minimum 1000kb)
 ```
 
-MySQL on TerarkDB 对 `optimize table tablename;` 进行了更改，不能使用其主动触发 compact，故导致占用空间不压缩。MySQL on TerarkDB 使用 `set global rocksdb_compact_cf='default';` 主动触发 compact。将测试中 `optimize table tablename;` 替换成 `set global rocksdb_compact_cf='default';` 可通过测试 。（-----------标记-----------）
+测试中先创建 6 张表，然后依次插入 `10,000` 条数据，再依次删除 `9,900` 条，最后依次 compact 每张表，比较对每张表进行 compact 前后的空间压缩是否大于 1,000 kb。MySQL on TerarkDb 使用 universal compaction，MyRocks 未对其优化，故 MySQL on TerarkDB 不使用 `optimize table tablename;` 触发主动 compact，且 MySQL on TerarkDB 不能单独对一张表进行 compact。故与测试预期行为不一致，但是这不会对功能有任何影响。
 
 #### 1.5 rocksdb.rocksdb_cf_per_partition
 
