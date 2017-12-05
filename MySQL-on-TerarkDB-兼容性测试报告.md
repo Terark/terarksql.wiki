@@ -21,7 +21,7 @@ MyRocks 针对自身特点提供了一系列的测试。这些测试共有五类
 ### 1. rocksdb
 #### 1.1 rocksdb.show_engine
 
-相关语句：`SELECT * FROM INFORMATION_SCHEMA.ROCKSDB_CF_OPTIONS;` MySQL on TerarkDB 在 INFORMATION_SCHEMA 数据库的表 ROCKSDB_CF_OPTIONS 中添加了 TABLE_FACTORY_NAME 相关的记录，用于显示所使用的 `table factory`，以及 故与 MyRocks 预期结果不一致。
+相关语句：`SELECT * FROM INFORMATION_SCHEMA.ROCKSDB_CF_OPTIONS;` MySQL on TerarkDB 在 INFORMATION_SCHEMA 数据库的表 ROCKSDB_CF_OPTIONS 中添加了 TABLE_FACTORY_NAME 相关的记录，用于显示所使用的 `table factory`，故与 MyRocks 预期结果不一致。
 
 添加内容如下：
 ```
@@ -55,7 +55,7 @@ case when variable_value - @a > 100 then 'true' else 'false' end`
 false
 ```
 
-与 cache 相关，当前版本 MyRocks 也不能通过。
+MySQL on TerarkDB 不使用 block cache，故相关统计数据与预期不符，不影响功能。
 
 #### 1.3 rocksdb.cardinality
 
@@ -170,6 +170,22 @@ id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	Extra
 
 #### 1.6 rocksdb.add_index_inplace
 
+相关语句：`select INDEX_LENGTH from information_schema.tables where table_schema=database() and table_name='t1';`
+
+预期结果：
+```
+INDEX_LENGTH
+1300
+```
+
+测试结果：
+```
+INDEX_LENGTH
+1504
+```
+
+MySQL on TerarkDB 使用的索引算法与 MyRocks 不同，故 index_length 不同。
+
 #### 1.7 rocksdb.drop_table2
 
 这一块背景比较复杂，MyRocks 在 drop table 时，会先后做两件事情：
@@ -183,9 +199,52 @@ id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	Extra
 于是，在 drop table 时，第一步不受影响，仍然有效，但是第二步非常要命，哪怕我们删除的 table 只占所有数据的万分之一，它也会去 Compact
  所有数据。所以，我们对 MyRocks 做了一个修改，在 drop table 时，如果是 universal compaction，就跳过第二步的 CompactRange。
 
-同时，我们对第一步增加了一个优化：每次 drop table 时，把新被 drop 的 table(极其 index) 加入被删除列表，如果某个 SST 只包含被删除列表中的数据，就把这个 SST 删除。———因为跳过了第二步，drop table 时会遗留数据，drop 多个 table，遗留的数据会增加，这些数据只要在 Key Range 上连续起来，就很有可能完全覆盖了某个(或多个) SST。
+同时，我们对第一步增加了一个优化：每次 drop table 时，把新被 drop 的 table(及其 index) 加入被删除列表，如果某个 SST 只包含被删除列表中的数据，就把这个 SST 删除。———因为跳过了第二步，drop table 时会遗留数据，drop 多个 table，遗留的数据会增加，这些数据只要在 Key Range 上连续起来，就很有可能完全覆盖了某个(或多个) SST。
 
 到此为止，这个用例跑不通就可以理解了，当然，如果我们在 drop table 之后，主动对所有 cf 进行 compact，测试就可以通过了。
+
+#### 1.8 rocksdb.rocksdb
+
+MyRocks 对 universal compaction 支持不完善，在该模式下使用 MyRocks bulk load 模式时会发生死锁，MySQL on TerarkDB 不支持 MyRocks bulk load 模式，在使用中不能开启（`set rocksdb_bulk_load=1`）该模式。
+
+#### 1.9 rocksdb.compact_deletes
+
+原因同 1.7
+
+#### 1.10 rocksdb.singledelete
+
+相关语句：
+```
+select case when variable_value-@s = 0 then 'true' else 'false' end 
+       from information_schema.global_status 
+       where variable_name='rocksdb_number_sst_entry_singledelete';
+```
+
+预期结果：
+```
+case when variable_value-@s = 0 then 'true' else 'false' end
+true
+```
+
+测试结果：
+```
+case when variable_value-@s = 0 then 'true' else 'false' end
+false
+```
+singledelete 相关统计数据与 compact 次数相关，而 MySQL on TerarkDB 的 write_buffer_size 默认设置（1G）与该测试中 MyRocks 不一致，write_buffer_size 不同时触发的 compact 次数不同，从而导致相关统计数据不一致，手动设置为与测试中一致（64K）即可通过。
+
+#### 1.11 rocksdb.bulk_load_errors
+
+错误日志：
+```
+mysqltest: At line 27: query 'SET rocksdb_bulk_load=0' succeeded - should have failed with errno 2013...
+```
+
+同 1.8，MySQL on TerarkDB 不支持 MyRocks bulk load 模式。
+
+#### 1.12 rocksdb.compression_zstd
+
+MySQL on TerarkDB 不使用 zstd 压缩算法。
 
 ### 2. rocksdb_sys_vars
 #### 2.1 rocksdb_sys_vars.all_vars
