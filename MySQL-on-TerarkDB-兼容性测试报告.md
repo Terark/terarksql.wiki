@@ -6,7 +6,7 @@ MyRocks 针对自身特点提供了一系列的测试。这些测试共有五类
 
 | suite | total | succes | fail |
 | ----- |:-----:|:-----:|:-----:|
-| rocksdb |    | | 12 |
+| rocksdb | 212   | 200 | 12 |
 | rocksdb_stress | 2 | 2 | 0 |
 | rocksdb_sys_vars | 110 | 108 | 2 |
 | rocksdb_hotbackup | 6 | 4 | 2|
