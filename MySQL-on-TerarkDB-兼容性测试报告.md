@@ -2,19 +2,17 @@
 
 MySQL on TerarkDB 基于 MyRocks，使用了基于 Terark 可检索压缩专利技术的 RocksDB 作为存储引擎，故其兼容性取决于 MyRocks 的兼容性。
 
-因 MyRocks 在官方 MySQL（5.6.35） 的基础上添加了引擎，并做了大量的修改，MySQL 自带的测试不适用于 MyRocks。
-
 MyRocks 针对自身特点提供了一系列的测试。这些测试共有五类：rocksdb，rocksdb_hotbackup，rocksdb_rpl，rocksdb_stress，rocksdb_sys_vars，以下是 MySQL on TerarkDB 的测试结果。
 
 | suite | total | succes | fail |
 | ----- |:-----:|:-----:|:-----:|
-| rocksdb |
+| rocksdb |    | | 12 |
 | rocksdb_hotbackup | 6 | 4 | 2|
 | rocksdb_rpl | 7 | 7 | 0 |
 | rocksdb_stress | 2 | 2 | 0 |
 | rocksdb_sys_vars | 110 | 108 | 2 |
 
-## 与 MyRocks 不兼容的部分
+## MySQL on TerarkDB 与 MyRocks 不兼容的部分
 
 根据目前测试，针对 MyRocks 的功能测试，只有少数 MyRocks 官方原版可以通过但 Terark 不能通过的测试。
 
@@ -295,3 +293,6 @@ TerarkDB 不需要 Bloom Filter，但 RocksDB 原版需要 Bloom Filter，这些
 
 1. rocksdb.bloomfilter2
 2. rocksdb.bloomfilter
+
+
+
