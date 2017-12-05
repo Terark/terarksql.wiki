@@ -92,7 +92,7 @@ t1	1	t1_4	2	c2	A	100595	NULL	NULL	YES	LSMTREE
 t1	1	t1_5	1	c2	A	11177	NULL	NULL	YES	LSMTREE		
 t1	1	t1_5	2	c1	A	100595	NULL	NULL	YES	LSMTREE
 ```
-相关语句：```SELECT table_name, table_rows FROM information_schema.tables WHERE table_schema = DATABASE();```
+相关语句：`SELECT table_name, table_rows FROM information_schema.tables WHERE table_schema = DATABASE();`
 
 预期结果：
 ```
