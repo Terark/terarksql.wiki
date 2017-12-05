@@ -268,7 +268,7 @@ ROCKSDB_SYSTEM_CF_BACKGROUND_FLUSH_INTERVAL
 ROCKSDB_SYSTEM_CF_BACKGROUND_FLUSH_INTERVAL
 ```
 
-因 MySQL on TerarkDB 有更多的背景 flush 线程，故输出结果与预期不一致。
+因 MySQL on TerarkDB 有更多的背景线程用于 flush `__system__` cloumn famliy 以及时删除 WAL log 文件，故输出结果与预期不一致。
 
 #### 2.2 rocksdb_sys_vars.rocksdb_flush_memtable_on_analyze_basic
 
@@ -286,7 +286,7 @@ Name	Engine	Version	Row_format	Rows	Avg_row_length	Data_length	Max_data_length	I
 t1	ROCKSDB	10	Fixed	#	#	400	0	0	0	4	NULL	NULL	NULL	latin1_swedish_ci	NULL
 ```
 
-其中 Rows 为估计值，MySQL on TerarkDB 预估方式与 MyRocks 不同，故结果不一致，不影响功能。
+其中 Rows 为估计值，MySQL on TerarkDB 压缩算法与 MyRocks 不同，故结果不一致，不影响功能。
 
 ### Bloom Filter 相关的测试
 TerarkDB 不需要 Bloom Filter，但 RocksDB 原版需要 Bloom Filter，这些测试不影响 TerarkDB 的功能。
