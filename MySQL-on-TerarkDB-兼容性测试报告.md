@@ -6,7 +6,7 @@ MyRocks 针对自身特点提供了一系列的测试。这些测试共有五类
 
 | suite | total | succes | fail |
 | ----- |:-----:|:-----:|:-----:|
-| rocksdb | 212   | 200 | 12 |
+| rocksdb | 212   | 198 | 14 |
 | rocksdb_stress | 2 | 2 | 0 |
 | rocksdb_sys_vars | 110 | 108 | 2 |
 | rocksdb_hotbackup | 6 | 4 | 2|
@@ -243,6 +243,14 @@ mysqltest: At line 27: query 'SET rocksdb_bulk_load=0' succeeded - should have f
 #### 1.12 rocksdb.compression_zstd
 
 MySQL on TerarkDB 不使用 zstd 压缩算法。
+
+#### 1.13 rocksdb.bulk_load_rev_data
+
+同 1.8
+
+#### 1.14 rocksdb.bulk_load_rev_cf_and_data
+
+同 1.8
 
 ### 2. rocksdb_sys_vars
 #### 2.1 rocksdb_sys_vars.all_vars
