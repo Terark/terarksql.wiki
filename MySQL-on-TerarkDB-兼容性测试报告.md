@@ -187,7 +187,7 @@ MySQL on TerarkDB 使用的索引算法与 MyRocks 不同，故 index_length 不
 #### 1.7 rocksdb.drop_table2
 
 这一块背景比较复杂，MyRocks 在 drop table 时，会先后做两件事情：
-1. 把**只包含该 table(极其 index)** 的 sst 直接删除
+1. 把**只包含该 table(及其 index)** 的 sst 直接删除
 2. 执行 CompactRange，彻底删除该 table 所有相关的数据。
 
 对于 Level Compaction，这个策略很高效，但是，MySQL on TerarkDB 默认使用的是 universal compaction，事情就比较麻烦了————
