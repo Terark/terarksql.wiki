@@ -21,6 +21,12 @@ sed -i "s:/usr/local/mysql-on-terarkdb-4.8-bmi2-0:/path/to/mysql-on-terarkdb-4.8
 sed -i "s:/usr/local/mysql-on-terarkdb-4.8-bmi2-0:/path/to/mysql-on-terarkdb-4.8-bmi2-0:g" mysql_on_terarkdb.server
 ```
 
+或
+```bash
+sudo ./init.sh prepare
+```
+再在 my.cnf 中设置合适的 datadir 等配置。
+
 ### 4. 添加 mysql 用户及用户组
 
 若已经存在则无需再添加
