@@ -18,10 +18,12 @@ MyRocks UT
 
 MemTableSize=, CompactMinWidth=, ComactMaxWidth=
 
-建多个表及索引
+建100个带多个索引的表，表结构参看**附注**
 ```
 
 ### 插入阶段（大量插入、少量查询）
+
+同时开启 50 个 client 进行插入操作，
 
 - 查看性能是否符合预期(TPS, QPS)
 - 监控内存、磁盘使用情况，不会有 OOM，或者磁盘空间不足的情况发生
