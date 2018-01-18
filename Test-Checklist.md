@@ -23,7 +23,7 @@ MemTableSize=, CompactMinWidth=, ComactMaxWidth=
 
 ### 插入阶段（大量插入、少量查询）
 
-同时开启 50 个 client 进行插入操作，
+同时开启 5 个 client 进行插入操作，
 
 - 查看性能是否符合预期(TPS, QPS)
 - 监控内存、磁盘使用情况，不会有 OOM，或者磁盘空间不足的情况发生
