@@ -1,4 +1,6 @@
 
+Note: 每个稳定版打 tag，基于该版本创建库给后来者用
+
 ## 单元测试
 
 MyRocks UT
@@ -33,9 +35,39 @@ MemTableSize=, CompactMinWidth=, ComactMaxWidth=
 - 执行删除操作，查看空间是否被回收
 
 
+
+
 ## 附注
 
-Note: 每个稳定版打 tag，基于该版本创建库给后来者用
+表结构及索引如下：
 
+```
+
+CREATE TABLE `lineitem` (
+  `YCSB_KEY` 		varchar(30) COLLATE utf8_bin NOT NULL DEFAULT '',
+  `L_SUPPKEY` 		int(11) NOT NULL,
+  `L_LINENUMBER`	int(11) NOT NULL,
+  `L_QUANTITY`		decimal(15,2) NOT NULL,
+  `L_EXTENDEDPRICE`	decimal(15,2) NOT NULL,
+  `L_DISCOUNT` 		decimal(15,2) NOT NULL,
+  `L_TAX`		decimal(15,2) NOT NULL,
+  `L_RETURNFLAG` 	char(1) COLLATE utf8_bin NOT NULL,
+  `L_LINESTATUS` 	char(1) COLLATE utf8_bin NOT NULL,
+  `L_SHIPDATE` 		date NOT NULL,
+  `L_COMMITDATE` 	date NOT NULL,
+  `L_RECEIPTDATE` 	date NOT NULL,
+  `L_SHIPINSTRUCT` 	char(25) COLLATE utf8_bin NOT NULL,
+  `L_SHIPMODE` 		char(10) COLLATE utf8_bin NOT NULL,
+  `L_COMMENT` 		varchar(1024) COLLATE utf8_bin NOT NULL,
+  PRIMARY KEY (`YCSB_KEY`)
+) DEFAULT CHARSET=utf8 COLLATE=utf8_bin
+
+```
+
+MyRocks 相关配置
+
+```
+
+```
 
 
