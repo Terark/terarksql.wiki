@@ -30,7 +30,6 @@ MemTableSize=, CompactMinWidth=, ComactMaxWidth=
 
 - 进行重启，观察所需时间，查看是否所有 table 都已打开
 - 查看性能是否符合预期(TPS, QPS)
-- 执行 CompactRange
 - 执行删除操作，查看空间是否被回收
 
 
