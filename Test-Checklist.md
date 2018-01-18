@@ -14,7 +14,7 @@ MyRocks UT
 给定以下参考配置
 
 ```
-假定原始数据大小为160G，限制可使用内存 16G、磁盘大小 300G，
+假定原始数据大小为160G，限制可使用内存 32G、磁盘大小 300G，
 
 MemTableSize=, CompactMinWidth=, ComactMaxWidth=
 
@@ -23,7 +23,7 @@ MemTableSize=, CompactMinWidth=, ComactMaxWidth=
 
 ### 插入阶段（大量插入、少量查询）
 
-同时开启 5 个 client 进行插入操作，
+同时开启 4 个 client 进行插入操作，每个负责插入 40G 的数据，
 
 - 查看性能是否符合预期(TPS, QPS)
 - 监控内存、磁盘使用情况，不会有 OOM，或者磁盘空间不足的情况发生
@@ -71,9 +71,20 @@ Terark 相关配置参数
 TerarkZipTable_localTempDir=$PWD/terark-temp
 TerarkZipTable_keyPrefixLen=4
 TerarkZipTable_offsetArrayBlockUnits=128
-TerarkZipTable_indexCacheRatio=0.001
 TerarkZipTable_extendedConfigFile=$PWD/license
 TerarkUseDivSufSort=1
+TerarkZipTable_max_background_compactions=5
+TerarkZipTable_max_subcompactions=1
+TerarkZipTable_min_merge_width=3
+TerarkZipTable_max_merge_width=7
+TerarkZipTable_level0_file_num_compaction_trigger=4
+TerarkZipTable_softZipWorkingMemLimit=8G
+TerarkZipTable_hardZipWorkingMemLimit=16G
+TerarkZipTable_write_buffer_size=1G
+TerarkZipTable_target_file_size_base=1G
+TerarkZipTable_indexCacheRatio=0.001
+TerarkZipTable_sampleRatio=0.015
+        
 ```
 
 表结构及索引如下：
