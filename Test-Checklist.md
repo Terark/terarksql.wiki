@@ -39,6 +39,41 @@ MemTableSize=, CompactMinWidth=, ComactMaxWidth=
 
 ## 附注
 
+MyRocks 相关配置
+
+```
+[mysqld]
+
+rocksdb
+default-storage-engine=rocksdb
+skip-innodb
+default-tmp-storage-engine=MyISAM
+character-set-server=utf8
+collation-server=utf8_bin
+
+back_log = 600
+max_connections = 6000
+
+binlog-format=ROW
+secure_file_priv=""
+rocksdb_commit_in_the_middle=ON
+rocksdb_bulk_load_size=1000
+rocksdb_strict_collation_check=OFF
+
+server-id = 1
+```
+
+Terark 相关配置参数
+
+```
+TerarkZipTable_localTempDir=$PWD/terark-temp
+TerarkZipTable_keyPrefixLen=4
+TerarkZipTable_offsetArrayBlockUnits=128
+TerarkZipTable_indexCacheRatio=0.001
+TerarkZipTable_extendedConfigFile=$PWD/license
+TerarkUseDivSufSort=1
+```
+
 表结构及索引如下：
 
 ```
@@ -64,10 +99,6 @@ CREATE TABLE `lineitem` (
 
 ```
 
-MyRocks 相关配置
 
-```
-
-```
 
 
