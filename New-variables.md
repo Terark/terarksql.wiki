@@ -2,10 +2,8 @@ start.sh
 
 ```
 TerarkZipTable_oldOffsetOf=0 # 开启查询优化器评估函数优化
-TerarkZipTable_enable_partial_remove=1 # 只在必要的时候执行两遍扫描，提升 Compact 速度
-                                       # 使用间断式执行 universal compaction，优化 Compact 空间占用
-                                       # Compact 策略优化：减小数据导入时同时执行后台 compact 对性能的影响
-                                       # drop table 空间延迟释放问题
+TerarkZipTable_enable_partial_remove=1 # 使用间断式执行 universal compaction，优化 Compact 空间占用
+                                       # 解决 drop table 空间延迟释放问题
 
 Terark_enableChecksumVerify=0 # 关闭 checksum verify 提升启动速度
 TerarkZipTable_max_subcompactions=1 # 允许的最大子 compaction 数
