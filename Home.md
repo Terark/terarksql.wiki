@@ -1,6 +1,6 @@
 # MySQL on TerarkDB
 
-[[中文 | 首页]]
+[文档已迁移到这里](http://terark.com/docs/terarksql-manual/zh-hans/)
 
 ## Introduction
 
