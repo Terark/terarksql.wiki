@@ -1,7 +1,7 @@
 ## Binary Installation
 
 ## 1.Download
-Download [terarksql](https://terark.com/download/mysql_rocksdb/latest) and unpack it :
+Download [terarksql](https://terark.com/download/terarksql/latest) and unpack it :
 
 ```
 xz -d terarksql-Linux-x86_64-g++-5.4-bmi2-1.tar.xz
