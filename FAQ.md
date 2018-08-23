@@ -1,21 +1,21 @@
 [[中文 | 常见问题]]
 
-# MySQL on TerarkDB FAQ
+# TerarkSQL FAQ
 
-## What is the best workload for MySQL on TerarkDB?
+## What is the best workload for TerarkSQL?
 The best workloads are random read heavy on text rich data, but still works pretty good on other workloads.
 
 ## What is the compatibility of MySQL on TearkDB with the official MySQL ?
-MySQL on TerarkDB uses [MyRocks](https://github.com/facebook/mysql-5.6/wiki/) as the adapter layer.
+TerarkSQL uses [MyRocks](https://github.com/facebook/mysql-5.6/wiki/) as the adapter layer.
 
-MySQL on TerarkDB supports all the features that MyRocks has, and MyRocks also has some limits on MySQL(so does MySQL on TerarkDB).
+TerarkSQL supports all the features that MyRocks has, and MyRocks also has some limits on MySQL(so does TerarkSQL).
 
 [MyRocks Limits](https://github.com/facebook/mysql-5.6/wiki/MyRocks-limitations)
 
 
 ## How do you load a huge data file into MySQL by `load data infile`?
 
-Since MySQL on TerarkDB is using MyRocks, and MyRocks configurations are optimized for short transactions, and not for data loading. 
+Since TerarkSQL is using MyRocks, and MyRocks configurations are optimized for short transactions, and not for data loading. 
 
 MyRocks has a couple of special session variables to speed up data loading dramatically [MyRocks Data Loading Details](https://github.com/facebook/mysql-5.6/wiki/data-loading).
 

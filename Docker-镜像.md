@@ -34,11 +34,11 @@ docker build -t terark/mysql .
 docker run -it terark/mysql /bin/bash
 ```
 
-执行完毕后，会自动进入docker容器，找到　`/home/mysql-on-terarkdb-xxx`　目录:
+执行完毕后，会自动进入docker容器，找到　`/home/terarksql-xxx`　目录:
 
 ```
 # Start MySQL
-cd /home/mysql-on-terarkdb-5.4-bmi2-1
+cd /home/terarksql-5.4-bmi2-1
 ./start.sh
 
 cd bin

@@ -11,8 +11,8 @@ sudo apt-get install libgflags-dev libreadline6-dev libncurses5-dev \
 
 #### 2. Clone the project and submodules
 ```bash
-git clone https://github.com/Terark/mysql-on-terarkdb
-cd mysql-on-terarkdb
+git clone https://github.com/Terark/terarksql
+cd terarksql
 git submodule init
 git submodule update
 cd mysql-5.6
@@ -40,7 +40,7 @@ cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system \
          -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=0 \
          -DENABLED_LOCAL_INFILE=1 -DENABLE_DTRACE=0 \
          -DCMAKE_CXX_FLAGS="-march=native" \
-         -DCMAKE_INSTALL_PREFIX=/usr/local/mysql-on-terarkdb
+         -DCMAKE_INSTALL_PREFIX=/usr/local/terarksql
 make
 sudo make install
 ```
@@ -54,7 +54,7 @@ useradd -g mysql mysql
 ```
 
 #### 6. Set up my.cnf
-To enable RocksDB storage engine, you need to set at least the following parameters in `/usr/local/mysql-on-terarkdb/my.cnf`.
+To enable RocksDB storage engine, you need to set at least the following parameters in `/usr/local/terarksql/my.cnf`.
 ```ini
 [mysqld]
 rocksdb
@@ -81,8 +81,8 @@ bind-address = 0.0.0.0
 back_log = 600
 max_connections = 6000
 
-datadir = /usr/local/mysql-on-terarkdb/data
-log-bin = /usr/local/mysql-on-terarkdb/data/mysql
+datadir = /usr/local/terarksql/data
+log-bin = /usr/local/terarksql/data/mysql
 
 binlog-format=ROW
 secure_file_priv=""
@@ -90,7 +90,7 @@ secure_file_priv=""
 
 #### 7. Initlize MySQL
 ```bash
-cd /usr/local/mysql-on-terarkdb
+cd /usr/local/terarksql
 sudo env \
   LD_LIBRARY_PATH=/path/to/terark-zip-rocksdb-package/lib:$LD_LIBRARY_PATH \
   scripts/mysql_install_db --defaults-file=path/to/my.cnf

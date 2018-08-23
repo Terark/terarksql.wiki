@@ -32,11 +32,11 @@ Then wait for a moment, it will create an image named `terark/mysql`.
 docker run -it terark/mysql /bin/bash
 ```
 
-Then you will enter the container's shell, our program is located at `/home/mysql-on-terarkdb-5.4-bmi2-1`, to start and validate mysql(`5.4-bmi2-1` means gcc-5.4, bmi2 supported, If your CPU doesn't support `bmi2`, please use `bmi2-0` package):
+Then you will enter the container's shell, our program is located at `/home/terarksql-5.4-bmi2-1`, to start and validate mysql(`5.4-bmi2-1` means gcc-5.4, bmi2 supported, If your CPU doesn't support `bmi2`, please use `bmi2-0` package):
 
 ```
 # Start MySQL
-cd /usr/local/mysql-on-terarkdb-4.8-bmi2-0
+cd /usr/local/terarksql-4.8-bmi2-0
 ./start.sh
 
 # Enter mysql client shell

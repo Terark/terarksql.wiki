@@ -1,22 +1,22 @@
-[[中文|使用 YCSB 测试 MySQL on TerarkDB]]
+[[中文|使用 YCSB 测试 TerarkSQL]]
 
-### 1. Install MySQL on TerarkDB under Docker
+### 1. Install TerarkSQL under Docker
 
-[Docker Installation](https://github.com/Terark/mysql-on-terarkdb/wiki/Docker-Installation)
+[Docker Installation](https://github.com/Terark/terarksql/wiki/Docker-Installation)
 
 ### 2. Create test tables and init data
 
 - Download YCSB and test data(sql format)
 
 ```bash
-wget http://terark-downloads.oss-cn-qingdao.aliyuncs.com/docker_assets/ycsb-mysql-on-terarkdb-test.tar.gz
-tar zxvf ycsb-mysql-on-terarkdb-test.tar.gz
+wget http://terark-downloads.oss-cn-qingdao.aliyuncs.com/docker_assets/ycsb-terarksql-test.tar.gz
+tar zxvf ycsb-terarksql-test.tar.gz
 ```
 
 - create tables
 
 ```bash
-mysql -uroot -h127.0.0.1 < ycsb-mysql-on-terarkdb-test/mediawiki_table.sql
+mysql -uroot -h127.0.0.1 < ycsb-terarksql-test/mediawiki_table.sql
 ```
 
 ### 3. Init data(wikipedia)
@@ -30,7 +30,7 @@ wget http://dumps.wikimedia.your.org/enwiki/20170820/enwiki-20170820-pages-meta-
 - Import wikipedia into database
 
 ```bash
-cd ycsb-mysql-on-terarkdb-test/mwdumper
+cd ycsb-terarksql-test/mwdumper
 java -server -classpath mysql-connector-java-5.1.42-bin.jar:mwdumper-1.25.jar \
     org.mediawiki.dumper.Dumper \
     --output=mysql://127.0.0.1/my_wiki?user=root\&characterEncoding=latin1 \
@@ -40,9 +40,9 @@ Please use `nohup` for data loading, it may take quite a while(depending on your
 
 ### 4. Begin the tests
 
-The downlaoded `ycsb-mysql-on-terarkdb-test.tar.gz` includes the compiled YCSB program：
+The downlaoded `ycsb-terarksql-test.tar.gz` includes the compiled YCSB program：
 ```bash
-cd ycsb-mysql-on-terarkdb-test/ycsb-jdbc-binding-0.13.0-SNAPSHOT
+cd ycsb-terarksql-test/ycsb-jdbc-binding-0.13.0-SNAPSHOT
 ```
 
 If you want you can compile it yourself([Source](https://github.com/Terark/YCSB/tree/dev)):

@@ -13,7 +13,7 @@
   - 5.4.数据远大于内存（内存 2GB）
 
 ### 1.前言
-[MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb) 是使用 [TerarkDB](https://github.com/Terark/terarkdb)(替换了 SSTable 的 RocksDB) 作为存储引擎的 MySQL。
+[TerarkSQL](https://github.com/Terark/terarksql) 是使用 [TerarkDB](https://github.com/Terark/terarkdb)(替换了 SSTable 的 RocksDB) 作为存储引擎的 MySQL。
 
 [MyRocks](https://github.com/facebook/mysql-5.6) 是使用了 [RocksDB](https://github.com/facebook/rocksdb) 作为存储引擎的 MySQL，我们通过 MyRocks 将 TerarkDB 集成进入 MySQL。
 
@@ -29,7 +29,7 @@
 - 测试使用的引擎
   - MySQL + InnoDB，以下简称 InnoDB
   - [MySQL on RocksDB](https://github.com/facebook/mysql-5.6)，使用 RocksDB 作为存储引擎（即 MyRocks），以下简称 RocksDB
-  - [MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb)，使用 TerarkDB 作为存储引擎，以下简称 TerarkDB
+  - [TerarkSQL](https://github.com/Terark/terarksql)，使用 TerarkDB 作为存储引擎，以下简称 TerarkDB
 - 读性能测试均是**均匀分布**与**齐普夫（Zipf）分布**测试
 - 这里记录了读测试 95/99 分位延迟数据
 
@@ -42,15 +42,15 @@
 
 ### 3.写性能
 - 以下为**写入速度**：
-![Insert OPS](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/InsertOPS.svg)
+![Insert OPS](https://cdn.rawgit.com/wiki/Terark/terarksql/img/InsertOPS.svg)
 
 - 写 **95/99 分位**延迟：
-![Insert Latency](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Insert_Percentile_Latencyus.svg)
+![Insert Latency](https://cdn.rawgit.com/wiki/Terark/terarksql/img/Insert_Percentile_Latencyus.svg)
 
 ### 4.压缩率
 原数据集约为 9.1GB，一共约 800万条数据，平均每条数据大约 1KB。
 - 磁盘空间占用如下：
-![Storage Size](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Data_Storage_SizeGB.svg)
+![Storage Size](https://cdn.rawgit.com/wiki/Terark/terarksql/img/Data_Storage_SizeGB.svg)
 
 ### 5.读性能
 
@@ -70,10 +70,10 @@
 - 此时不限制内存，系统内存为 64GB
 - RocksDB 的 `block_cache_size` 设为默认值(系统内存的一半)
 - 读 95/99 分位延迟数据为均匀分布测试结果
-![Read QPS Unlimited](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/ReadQPS_Memory_Unlimited.svg)
-![Read Latency Unlimited](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Read_Percentile_Latencyus_Memory_Unlimited.svg)
+![Read QPS Unlimited](https://cdn.rawgit.com/wiki/Terark/terarksql/img/ReadQPS_Memory_Unlimited.svg)
+![Read Latency Unlimited](https://cdn.rawgit.com/wiki/Terark/terarksql/img/Read_Percentile_Latencyus_Memory_Unlimited.svg)
 - 如下为 64G内存下各引擎读测试的内存占用
-![Memory Usage](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Read_Memory_UsageGB.svg)
+![Memory Usage](https://cdn.rawgit.com/wiki/Terark/terarksql/img/Read_Memory_UsageGB.svg)
 
 #### 5.3.数据略小于内存（内存 8GB）
 - 此时使用 cgroups 限制内存为 8G
@@ -81,8 +81,8 @@
 - RocksDB 的 `block_cache_size` 设置为 2G
 - TerarkDB 需要的内存只有 3.02G，远小于 8G，不影响性能
 - 读95/99分位延迟数据为均匀分布测试结果
-![Read QPS 8G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/ReadQPS_Memory_Limit_8G.svg)
-![Read Latency 8G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Read_Percentile_Latencyus_Memory_Limit_8G.svg)
+![Read QPS 8G](https://cdn.rawgit.com/wiki/Terark/terarksql/img/ReadQPS_Memory_Limit_8G.svg)
+![Read Latency 8G](https://cdn.rawgit.com/wiki/Terark/terarksql/img/Read_Percentile_Latencyus_Memory_Limit_8G.svg)
 
 #### 5.4.数据略大于内存（内存 4GB）
 - 此时限制内存为 4G
@@ -90,8 +90,8 @@
 - RocksDB 的 `block_cache_size` 设置为 1G
 - TerarkDB 需要的内存只有 3.02G，小于 4G，不影响性能
 - 读95/99分位延迟数据为均匀分布测试结果
-![Read QPS 4G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/ReadQPS_Memory_Limit_4G.svg)
-![Read Latency 4G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Read_Percentile_Latencyus_Memory_Limit_4G.svg)
+![Read QPS 4G](https://cdn.rawgit.com/wiki/Terark/terarksql/img/ReadQPS_Memory_Limit_4G.svg)
+![Read Latency 4G](https://cdn.rawgit.com/wiki/Terark/terarksql/img/Read_Percentile_Latencyus_Memory_Limit_4G.svg)
 
 #### 5.5.数据大于内存（内存 2GB）
 - 此时限制内存为 2G
@@ -99,6 +99,6 @@
 - RocksDB 的 `block_cache_size` 设置为 500M
 - 此种情况下 RocksDB 和 InnoDB 都达不到需要的内存，瓶颈在于文件 IO，速度严重下降。 TerarkDB 因将数据压缩至 2.5G，和内存大小相差不大，仍然保持较好的性能
 - 读 95/99 分位延迟数据为均匀分布测试结果
-![Read QPS 2G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/ReadQPS_Memory_Limit_2G.svg)
-![Read Latency 2G](https://cdn.rawgit.com/wiki/Terark/mysql-on-terarkdb/img/Read_Percentile_Latencyus_Memory_Limit_2G.svg)
+![Read QPS 2G](https://cdn.rawgit.com/wiki/Terark/terarksql/img/ReadQPS_Memory_Limit_2G.svg)
+![Read Latency 2G](https://cdn.rawgit.com/wiki/Terark/terarksql/img/Read_Percentile_Latencyus_Memory_Limit_2G.svg)
 

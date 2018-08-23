@@ -1,5 +1,5 @@
-### 1. 编译安装并运行 MySQL-on-TerarkDB
-由源代码[编译安装](https://github.com/Terark/mysql-on-terarkdb/wiki/Installation)，或者使用预先编译好的[二进制文件安装](https://github.com/Terark/mysql-on-terarkdb/wiki/Binary-Installation)并运行。
+### 1. 编译安装并运行 TerarkSQL
+由源代码[编译安装](https://github.com/Terark/terarksql/wiki/Installation)，或者使用预先编译好的[二进制文件安装](https://github.com/Terark/terarksql/wiki/Binary-Installation)并运行。
 - NOTE: 编译时需要指定环境变量：`export WITH_LZ4=/path/to/liblz4.so`
 
 测试时所使用的配置如下：(MyRocks 部分设置使用官方[推荐配置](https://github.com/facebook/mysql-5.6/wiki/my.cnf-tuning))

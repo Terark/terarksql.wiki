@@ -1,11 +1,11 @@
 ## Binary Installation
 
 ## 1.Download
-Download [mysql-on-terarkdb](https://terark.com/download/mysql_rocksdb/latest) and unpack it :
+Download [terarksql](https://terark.com/download/mysql_rocksdb/latest) and unpack it :
 
 ```
-xz -d mysql-on-terarkdb-Linux-x86_64-g++-5.4-bmi2-1.tar.xz
-tar -xvf mysql-on-terarkdb-Linux-x86_64-g++-5.4-bmi2-1.tar
+xz -d terarksql-Linux-x86_64-g++-5.4-bmi2-1.tar.xz
+tar -xvf terarksql-Linux-x86_64-g++-5.4-bmi2-1.tar
 ```
 
 ## 2.Configuration
@@ -42,8 +42,8 @@ bind-address = 0.0.0.0
 back_log=600
 max_connections = 6000
 
-datadir = /usr/local/mysql-on-terarkdb/data
-log-bin = /usr/local/mysql-on-terarkdb/data/mysql
+datadir = /usr/local/terarksql/data
+log-bin = /usr/local/terarksql/data/mysql
 
 binlog-format=ROW
 secure_file_priv=""
@@ -52,7 +52,7 @@ secure_file_priv=""
 ## 3.Run
 
 ```
-cd mysql-on-terarkdb
+cd terarksql
 sudo env TerarkZipTable_localTempDir=$PWD/terark-tempdir support-files/mysql.server start \
 --defaults-file=path/to/my.cnf
 
